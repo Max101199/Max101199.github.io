@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teens | The Weekly Brief</title>
+<meta name="description" content="A plain-English starter guide to money and investing for teens, with calculators for your first paycheck, a Roth IRA, and the true cost of what you buy.">
+<meta property="og:title" content="Money and investing for teens | The Weekly Brief">
+<meta property="og:description" content="Start early, skip the hype. Free tools and a five-step guide for teens.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#00a862">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2300a862%27/%3E%3Cpath d=%27M14 44 L26 32 L34 38 L50 20%27 stroke=%27white%27 stroke-width=%276%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="claude:search" content="A beginner money and investing guide for teenagers. It shows how starting at 16 beats starting at 26 with an interactive chart, a five-step plan, a first-paycheck splitter, a custodial Roth IRA calculator, a true-cost-of-buying calculator, red flags to avoid, a searchable glossary and a short quiz. Clean white and green design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday: a friendly, honest starter guide, no hype
+   IDEA a first-day orientation booklet for a new investor
+   PICTURE two growth curves racing from age 16 and 26 to 65
+   COLOUR white, ink, signal green, mist; night #07130d
+   TYPE Space Grotesk 500 + Inter
+   LAYOUT headline + live race chart; steps; tools in tabs; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#4f5a55,#9db3a6);--green:light-dark(#00874f,#2fd18a);--red:light-dark(#c81e33,#ff6b7a);--mist:light-dark(#eafaf2,#0d2118);--line:light-dark(#dde6e1,#1d3529);--field:light-dark(#00a862,#0b3a25);--late:light-dark(#8a94a0,#6f7c88)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3vw,34px);text-wrap:balance}
+h3{font-size:19px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--green)}.dn{color:var(--red)}
+.cap{font-size:14px;color:var(--mute)}
+input{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.fig{position:relative;height:300px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px;text-decoration:none}
+.logo span{color:var(--green)}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;padding:6px 0;font-size:16px}
+.links a[aria-current]{color:var(--ink)}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="../index.html">The Weekly Brief<span>.</span></a>
+  <div class="links"><a href="../index.html">This week</a><a href="../research/index.html">Research</a><a href="index.html" aria-current="page">Teens</a><a href="../pro/index.html">Pro</a><a href="../subscribe/index.html" style="color:var(--green);font-weight:600">Subscribe</a></div>
+</div></nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,56px);text-wrap:balance}
+.hero p.lead{font-size:clamp(17px,1.7vw,20px);color:var(--mute);margin:14px 0 0;max-width:46ch}
+.race{background:var(--mist);border-radius:18px;padding:18px}
+.race .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.race .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 4px}
+.race .res div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.race .res b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:500}
+.race .gap{font-weight:600;margin-top:6px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Start early. Skip the hype.</h1>
+    <p class="lead">The biggest advantage a teen investor has isn't picking the right stock. It's time. Here's how to use it, in plain English, with tools sized for teen money.</p>
+    <p class="cap" style="margin-top:14px">Under 18? You'll need a parent or guardian to open any account. Show them this page.</p>
+  </div>
+  <div class="race" aria-label="Start-early calculator">
+    <div class="row">
+      <div><label for="r-m">Invest each month ($)</label><input id="r-m" type="number" value="50" min="0" step="10"></div>
+      <div><label for="r-r">Yearly return (%)</label><input id="r-r" type="number" value="8" step="0.5"></div>
+    </div>
+    <div class="res">
+      <div><span class="cap">Start at 16, stop adding at 26</span><b class="up num" id="r-a">$0</b><span class="cap" id="r-ap"></span></div>
+      <div><span class="cap">Start at 26, keep adding to 65</span><b class="num" id="r-b">$0</b><span class="cap" id="r-bp"></span></div>
+    </div>
+    <div class="fig" style="height:220px"><svg id="r-svg" role="img" aria-label="Two growth curves: starting at 16 and stopping at 26, versus starting at 26 and contributing until 65"></svg></div>
+    <div class="gap" id="r-gap"></div>
+    <p class="cap" style="margin:4px 0 0">Value at 65. Returns aren't guaranteed; 8% is a bit below the long-run U.S. stock average of about 10% a year.</p>
+  </div>
+</div></header>
+
+<style>
+.steps{background:var(--mist)}
+.sg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.st{background:var(--bg);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.st .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--field);color:#fff;font-weight:700;font-size:15px}
+.st h3{margin-top:10px;font-size:18px}
+.st p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:1000px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band steps"><div class="wrap">
+  <h2>Five steps, in order</h2>
+  <div class="sg">
+    <div class="st"><span class="n">1</span><h3>Know where it goes</h3><p>Split every paycheck before you spend it. The paycheck tool below does the math.</p></div>
+    <div class="st"><span class="n">2</span><h3>Build a cushion</h3><p>Keep a few hundred dollars in savings for surprises, so you never have to sell investments at a bad time.</p></div>
+    <div class="st"><span class="n">3</span><h3>Open the right account</h3><p>With a job, a custodial Roth IRA is the most powerful. A teen brokerage account works for any money.</p></div>
+    <div class="st"><span class="n">4</span><h3>Buy the whole market</h3><p>A broad index fund owns hundreds of companies at once. Start there; keep single stocks small.</p></div>
+    <div class="st"><span class="n">5</span><h3>Add and wait</h3><p>Invest a set amount every month and ignore the daily noise. Time does the heavy lifting.</p></div>
+  </div>
+</div></section>
+
+<style>
+.acc .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.acc .c{border:1px solid var(--line);border-radius:14px;padding:18px}
+.acc .c .tag{font-size:12px;font-weight:700;color:var(--green)}
+.acc .c ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.acc .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band acc"><div class="wrap">
+  <h2>Accounts you can actually open</h2>
+  <div class="g">
+    <div class="c"><span class="tag">BEST IF YOU HAVE A JOB</span><h3>Custodial Roth IRA</h3><ul><li>Needs earned income: a paycheck, babysitting, mowing lawns</li><li>2026 limit: $7,500 or what you earned, whichever is lower</li><li>Grows tax-free; a parent manages it until you're an adult</li></ul></div>
+    <div class="c"><span class="tag">AGES 13–17</span><h3>Teen brokerage account</h3><ul><li>Fidelity Youth is owned by the teen, with a parent connected</li><li>Schwab offers a joint teen account with a parent</li><li>No job needed; any money can go in</li></ul></div>
+    <div class="c"><span class="tag">PARENT-RUN</span><h3>Custodial account (UTMA/UGMA)</h3><ul><li>A parent invests on your behalf</li><li>Becomes yours at 18 or 21, depending on your state</li><li>Good for gifts from family</li></ul></div>
+  </div>
+  <p class="cap" style="margin-top:10px">Account rules as of 2026. Check the provider's site for current details before opening anything.</p>
+</div></section>
+
+<style>
+.tools{background:var(--mist)}
+.ttabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:14px}
+.ttabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.ttabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tool{display:none;background:var(--bg);border-radius:16px;padding:clamp(16px,2.5vw,26px);margin-top:6px}
+.tool.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,36px);align-items:start}
+.tin{display:grid;gap:12px}
+.big{font-family:"Space Grotesk",sans-serif;font-size:clamp(40px,5vw,58px);font-weight:500;letter-spacing:-.03em;line-height:1}
+.split{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:12px 0 8px}
+.split i{display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;font-style:normal}
+.lines{margin-top:10px}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.msg{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--mist);font-weight:500;font-size:16px}
+.rng{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center}
+.rng input{padding:0;border:0;accent-color:var(--green);min-height:36px}
+@media(max-width:820px){.tool.on{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tools" id="tools"><div class="wrap">
+  <h2>Tools for teen money</h2>
+  <div class="ttabs" role="tablist" id="ttabs">
+    <button role="tab" aria-selected="true" data-t="pay">Paycheck splitter</button>
+    <button role="tab" aria-selected="false" data-t="roth">Roth IRA calculator</button>
+    <button role="tab" aria-selected="false" data-t="cost">True cost of buying</button>
+  </div>
+
+  <div class="tool on" id="t-pay" role="tabpanel">
+    <div class="tin">
+      <div><label for="p-amt">Paycheck amount ($)</label><input id="p-amt" type="number" value="300" min="0" step="10"></div>
+      <div><label for="p-n">Paychecks per month</label><input id="p-n" type="number" value="2" min="1" max="5"></div>
+      <div class="rng"><label for="p-sp" style="margin:0">Spend</label><input type="range" id="p-sp" min="0" max="100" value="50"><span class="num" id="p-spo">50%</span></div>
+      <div class="rng"><label for="p-sv" style="margin:0">Save</label><input type="range" id="p-sv" min="0" max="100" value="30"><span class="num" id="p-svo">30%</span></div>
+      <div class="cap">Invest gets whatever is left.</div>
+      <div><label for="p-goal">Saving for something? Cost ($)</label><input id="p-goal" type="number" value="1200" min="0" step="50"></div>
+    </div>
+    <div>
+      <div class="cap">Invested each year</div>
+      <div class="big num up" id="p-inv">$0</div>
+      <div class="split" id="p-bar"></div>
+      <div class="lines" id="p-lines"></div>
+      <div class="msg" id="p-msg"></div>
+    </div>
+  </div>
+
+  <div class="tool" id="t-roth" role="tabpanel">
+    <div class="tin">
+      <div><label for="o-inc">Money you earned working this year ($)</label><input id="o-inc" type="number" value="4000" min="0" step="100"></div>
+      <div><label for="o-age">Your age</label><input id="o-age" type="number" value="16" min="10" max="25"></div>
+      <div><label for="o-put">How much you'll put in ($)</label><input id="o-put" type="number" value="2000" min="0" step="100"><small class="cap">A parent can help fund it, up to what you earned</small></div>
+      <div><label for="o-r">Yearly return (%)</label><input id="o-r" type="number" value="8" step="0.5"></div>
+    </div>
+    <div>
+      <div class="cap">Your max contribution for 2026</div>
+      <div class="big num" id="o-max">$0</div>
+      <div class="lines" id="o-lines"></div>
+      <div class="msg" id="o-msg"></div>
+    </div>
+  </div>
+
+  <div class="tool" id="t-cost" role="tabpanel">
+    <div class="tin">
+      <div><label for="c-p">Price of the thing ($)</label><input id="c-p" type="number" value="250" min="0" step="10"></div>
+      <div><label for="c-age">Your age</label><input id="c-age" type="number" value="16" min="10" max="64"></div>
+      <div><label for="c-r">Yearly return (%)</label><input id="c-r" type="number" value="8" step="0.5"></div>
+      <div><label for="c-w">How often you buy it</label><select id="c-w" style="font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%"><option value="0">Once</option><option value="12">Every month</option><option value="52">Every week</option></select></div>
+    </div>
+    <div>
+      <div class="cap">If you invested it instead, at 65 it could be</div>
+      <div class="big num" id="c-v">$0</div>
+      <div class="msg" id="c-msg"></div>
+      <p class="cap" style="margin-top:10px">This isn't a reason never to buy anything. It's a way to decide what's worth it to you.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.flags .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.flag{border-left:4px solid var(--red);background:var(--mist);border-radius:0 12px 12px 0;padding:14px 16px}
+.flag b{display:block}
+.flag span{font-size:15px;color:var(--mute)}
+@media(max-width:760px){.flags .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band flags"><div class="wrap">
+  <h2>Red flags to walk away from</h2>
+  <div class="g">
+    <div class="flag"><b>"Guaranteed" returns</b><span>Real investments go down sometimes. Anyone promising otherwise is selling something.</span></div>
+    <div class="flag"><b>Someone online asks you to send money</b><span>Real brokers never DM you. Crypto "coaches" and giveaways are a common scam aimed at teens.</span></div>
+    <div class="flag"><b>Trading options or using borrowed money</b><span>These can lose more than you put in. Learn the basics for years first.</span></div>
+    <div class="flag"><b>Buying because it's trending</b><span>By the time a stock is everywhere on social media, the easy gains are usually gone.</span></div>
+  </div>
+</div></section>
+
+<style>
+.learn .g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.gl dt{font-weight:600;margin-top:12px}
+.gl dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.quiz .q{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.quiz .opts{display:grid;gap:8px;margin-top:10px}
+.quiz .opts button{text-align:left;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,sans-serif;cursor:pointer}
+.quiz .opts button.right{border-color:var(--green);background:var(--mist);font-weight:600}
+.quiz .opts button.wrong{border-color:var(--red)}
+.quiz .why{margin-top:8px;font-size:15px;color:var(--mute)}
+@media(max-width:860px){.learn .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band learn"><div class="wrap g">
+  <div>
+    <h2>Words you'll hear</h2>
+    <input id="gq" placeholder="Search a word, e.g. ETF" style="margin-top:14px" aria-label="Search the glossary">
+    <dl class="gl" id="gl"></dl>
+  </div>
+  <div class="quiz">
+    <h2>Quick check</h2>
+    <p class="cap" style="margin:6px 0 0">Five questions. Tap an answer to see why.</p>
+    <div id="qz"></div>
+    <p style="font-weight:600;margin-top:12px" id="qs" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{margin:0 0 6px;max-width:90ch}
+</style>
+<footer class="band"><div class="wrap">
+  <p>This page is general education, not advice for your situation. Talk with a parent, guardian or school counselor before opening an account. © 2026 The Weekly Brief.</p>
+  <p>Site created by <b style="color:var(--ink)">Max Nelson</b> · Finance, Bentley University</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const money=v=>(v<0?'−':'')+'$'+Math.round(Math.abs(v)).toLocaleString('en-US');
+const fv=(monthly,ratePct,months,start=0)=>{const r=Math.pow(1+ratePct/100,1/12)-1;let v=start;for(let k=0;k<months;k++)v=v*(1+r)+monthly;return v};
+const grow=(v,ratePct,years)=>v*Math.pow(1+ratePct/100,years);
+const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---- race ---- */
+const race=()=>{const m=Math.max(0,+$('r-m').value||0),r=+$('r-r').value||0;
+  const a=[],b=[];let va=0,vb=0;const mr=Math.pow(1+r/100,1/12)-1;
+  for(let age=16;age<=65;age++){a.push([age,va]);b.push([age,vb]);for(let k=0;k<12;k++){va=va*(1+mr)+(age<26?m:0);vb=vb*(1+mr)+(age>=26?m:0)}}
+  const A=a[a.length-1][1],B=b[b.length-1][1],ia=m*12*10,ib=m*12*39;
+  $('r-a').textContent=money(A);$('r-ap').textContent=`You put in ${money(ia)}`;$('r-b').textContent=money(B);$('r-bp').textContent=`You put in ${money(ib)}`;
+  $('r-gap').textContent=A>=B?`Starting 10 years earlier wins by ${money(A-B)}, while putting in ${money(ib-ia)} less.`:`The late starter ends ${money(B-A)} ahead only by investing ${money(ib-ia)} more over 39 years.`;
+  const s=$('r-svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const mg={l:52,r:12,t:28,b:24},mx=Math.max(A,B,1),x=age=>mg.l+(age-16)/(65-16)*(W-mg.l-mg.r),y=v=>H-mg.b-v/mx*(H-mg.t-mg.b);
+  const path=d=>d.map((p,i)=>`${i?'L':'M'}${x(p[0])},${y(p[1])}`).join(' ');
+  const fm=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+Math.round(v/1e3)+'k';
+  s.innerHTML=[0,.5,1].map(t=>`<line x1="${mg.l}" x2="${W-mg.r}" y1="${y(mx*t)}" y2="${y(mx*t)}" stroke="currentColor" stroke-opacity=".12"/><text x="${mg.l-6}" y="${y(mx*t)+4}" text-anchor="end">${fm(mx*t)}</text>`).join('')+
+   [16,26,45,65].map(g=>`<text x="${x(g)}" y="${H-6}" text-anchor="middle">${g}</text>`).join('')+
+   `<line x1="${x(26)}" x2="${x(26)}" y1="${mg.t}" y2="${H-mg.b}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/>`+
+   `<path d="${path(b)}" fill="none" stroke="var(--late)" stroke-width="3"/><path d="${path(a)}" fill="none" stroke="var(--green)" stroke-width="4"/>`+
+   `<text x="${x(65)-4}" y="${y(A)-8}" text-anchor="end" style="fill:var(--green);font-weight:600">Start at 16</text><text x="${x(65)-4}" y="${y(B)+(Math.abs(y(A)-y(B))<22?20:-8)}" text-anchor="end" style="fill:var(--late);font-weight:600">Start at 26</text>`;
+};
+['r-m','r-r'].forEach(i=>$(i).addEventListener('input',race));
+const ro=new ResizeObserver(race);ro.observe($('r-svg'));
+
+/* ---- tool tabs ---- */
+const tt=$('ttabs');
+const show=t=>{tt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.tool').forEach(s=>s.classList.toggle('on',s.id==='t-'+t))};
+tt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+
+/* ---- paycheck ---- */
+const pay=()=>{let sp=+$('p-sp').value,sv=+$('p-sv').value;if(sp+sv>100){sv=100-sp;$('p-sv').value=sv}
+  const iv=100-sp-sv,amt=Math.max(0,+$('p-amt').value||0),n=Math.max(1,+$('p-n').value||1),mo=amt*n,goal=Math.max(0,+$('p-goal').value||0);
+  $('p-spo').textContent=sp+'%';$('p-svo').textContent=sv+'%';
+  const parts=[['Spend',sp,'#6b6f76'],['Save',sv,'#2f80ed'],['Invest',iv,'#00874f']];
+  $('p-bar').innerHTML=parts.filter(p=>p[1]>0).map(p=>`<i style="width:${p[1]}%;background:${p[2]}">${p[1]>=12?p[0]:''}</i>`).join('');
+  $('p-lines').innerHTML=parts.map(p=>`<div><span><b style="color:${p[2]}">■</b> ${p[0]}</span><span class="num">${money(amt*p[1]/100)} a paycheck · ${money(mo*p[1]/100)} a month</span></div>`).join('');
+  const inv=mo*iv/100*12;$('p-inv').textContent=money(inv);
+  const sm=mo*sv/100,wk=sm>0?Math.ceil(goal/sm):null,at65=fv(mo*iv/100,8,(65-16)*12);
+  $('p-msg').textContent=(goal>0?(sm>0?`Your savings cover the ${money(goal)} goal in ${wk} month${wk>1?'s':''}. `:'Add some savings to reach your goal. '):'')+(iv>0?`Investing ${money(mo*iv/100)} a month from 16 could grow to about ${money(at65)} by 65 at 8%.`:'Try investing even 10%; small amounts add up over decades.');
+  store.set('teen-pay',[amt,n,sp,sv,goal]);
+};
+const ps=store.get('teen-pay',null);if(ps){[$('p-amt').value,$('p-n').value,$('p-sp').value,$('p-sv').value,$('p-goal').value]=ps}
+['p-amt','p-n','p-sp','p-sv','p-goal'].forEach(i=>$(i).addEventListener('input',pay));
+
+/* ---- roth ---- */
+const LIMIT=7500;
+const roth=()=>{const inc=Math.max(0,+$('o-inc').value||0),age=Math.min(64,Math.max(10,+$('o-age').value||16)),put=Math.max(0,+$('o-put').value||0),r=+$('o-r').value||0;
+  const mx=Math.min(inc,LIMIT),ok=Math.min(put,mx),yrs=65-age,at65=grow(ok,r,yrs);
+  $('o-max').textContent=money(mx);
+  $('o-lines').innerHTML=`<div><span>2026 IRA limit</span><span class="num">${money(LIMIT)}</span></div><div><span>Your earned income</span><span class="num">${money(inc)}</span></div><div><span>You can contribute</span><span class="num"><b>${money(mx)}</b></span></div><div><span>One ${money(ok)} deposit at age ${age}, by 65</span><span class="num up"><b>${money(at65)}</b></span></div>`;
+  $('o-msg').textContent=inc===0?'A Roth IRA needs earned income from work. Money from gifts or allowance doesn\'t count, but babysitting or lawn-care income does if it\'s documented.':put>mx?`You can only put in ${money(mx)} this year, the lower of your earnings and the limit. Extra contributions are penalized.`:`That single deposit could be worth about ${money(at65)} at 65, and in a Roth you'd pay no tax when you take it out in retirement.`;
+};
+['o-inc','o-age','o-put','o-r'].forEach(i=>$(i).addEventListener('input',roth));
+
+/* ---- true cost ---- */
+const cost=()=>{const p=Math.max(0,+$('c-p').value||0),age=Math.min(64,Math.max(10,+$('c-age').value||16)),r=+$('c-r').value||0,f=+$('c-w').value,yrs=65-age;
+  const v=f?fv(p*f/12,r,yrs*12):grow(p,r,yrs);
+  $('c-v').textContent=money(v);
+  $('c-msg').textContent=f?`Spending ${money(p)} ${f===12?'a month':'a week'} adds up to ${money(p*f)} a year. Invested instead from age ${age}, that habit could be worth about ${money(v)} by 65.`:`That ${money(p)} purchase at ${age} costs about ${money(v)} in future money, roughly ${(v/Math.max(p,1)).toFixed(0)} times the price.`;
+};
+['c-p','c-age','c-r','c-w'].forEach(i=>$(i).addEventListener('input',cost));
+
+/* ---- glossary ---- */
+const G=[['Stock','A small piece of ownership in a company.'],['Index fund','A fund that owns every company in an index, like the S&P 500, so one purchase spreads your money across hundreds of businesses.'],['ETF','Exchange-traded fund: a basket of investments you buy and sell like a single stock. Many index funds are ETFs.'],['S&P 500','An index of about 500 of the largest U.S. companies, often used as shorthand for "the market."'],['Compound growth','Earning returns on your past returns. It is why starting early matters so much.'],['Diversification','Owning many different investments so one bad one can\'t sink you.'],['Dividend','Cash some companies pay shareholders out of profits.'],['Expense ratio','The yearly fee a fund charges, as a percent. Lower is better; many index funds charge under 0.1%.'],['Roth IRA','A retirement account you fund with taxed money that then grows and comes out tax-free in retirement.'],['Custodial account','An account an adult manages for a minor until they come of age.'],['Bull and bear market','A bull market is rising; a bear market is a drop of 20% or more.'],['Volatility','How much a price swings up and down. More volatility means a bumpier ride.'],['Fractional share','A slice of one share, so you can invest $5 in a stock that costs $500.'],['Emergency fund','Savings set aside for surprises, so you don\'t have to sell investments when they\'re down.']];
+const gl=()=>{const q=$('gq').value.trim().toLowerCase();const r=G.filter(g=>!q||g[0].toLowerCase().includes(q)||g[1].toLowerCase().includes(q));
+  $('gl').innerHTML=r.length?r.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join(''):'<dd>No match. Try another word.</dd>'};
+$('gq').addEventListener('input',gl);
+
+/* ---- quiz ---- */
+const Q=[['What is the biggest advantage a teen investor has?',['Picking hot stocks','Time','Inside tips'],1,'Time lets compound growth work for decades. It beats stock picking for almost everyone.'],
+ ['What does an S&P 500 index fund own?',['One big company','About 500 large U.S. companies','Only tech stocks'],1,'One purchase spreads your money across about 500 companies, which is instant diversification.'],
+ ['What do you need to contribute to a Roth IRA?',['Earned income from work','Allowance money','Being 18'],0,'Roth IRAs require earned income. A parent can open a custodial one for you if you have a job.'],
+ ['Someone online promises guaranteed 20% a month. What is it?',['A great deal','Probably a scam','A new index fund'],1,'No real investment guarantees returns like that. Walk away.'],
+ ['Why keep an emergency fund?',['To buy the dip','So you never have to sell investments at a bad time','It earns the most'],1,'Cash for surprises means your investments can stay put through drops.']];
+let sc=0,done=0;
+$('qz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button type="button" data-q="${i}" data-a="${j}">${o}</button>`).join('')}</div><div class="why" id="qw${i}" hidden>${q[3]}</div></div>`).join('');
+$('qz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=+b.dataset.q,a=+b.dataset.a,box=b.parentElement;if(box.dataset.done)return;box.dataset.done=1;done++;
+  box.querySelectorAll('button').forEach(x=>{if(+x.dataset.a===Q[i][2])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  if(a===Q[i][2])sc++;$('qw'+i).hidden=false;if(done===Q.length)$('qs').textContent=`You got ${sc} of ${Q.length}. ${sc===5?'Nice work.':'Read the explanations and try the tools above.'}`});
+
+race();pay();roth();cost();gl();
+}
+</script>
+</body>
+</html>

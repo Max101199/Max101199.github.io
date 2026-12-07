@@ -30,7 +30,7 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;letter-spa
 h2{font-size:clamp(24px,2.6vw,32px);text-wrap:balance}
 h3{font-size:19px;line-height:1.25}
 a{color:inherit}a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(18px,2.4vw,36px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .up{color:var(--green)}.dn{color:var(--red)}.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -52,7 +52,7 @@ a{color:inherit}a:focus-visible{outline:3px solid var(--green);outline-offset:3p
 </style>
 <header class="mast"><div class="wrap">
   <div class="brand">The Weekly Brief<span>.</span></div>
-  <nav><a href="#markets">Markets</a><a href="#drivers">Drivers</a><a href="#fed">Fed</a><a href="#economy">Economy</a><a href="#housing">Housing</a><a href="#consumer">Consumer</a><a href="#week">This week</a><a href="#outlook">Predictions</a><a href="#coverage">Stock ratings</a><a href="research/index.html">Stock research</a><a href="archive/index.html">Archive</a><a href="pro/index.html">Pro tools</a><a href="subscribe/index.html" style="color:var(--green);font-weight:600">Subscribe</a></nav>
+  <nav><a href="#markets">Markets</a><a href="#fed">Economy</a><a href="#outlook">Predictions</a><a href="#coverage">Ratings</a><a href="research/index.html">Research</a><a href="teens/index.html">Teens</a><a href="pro/index.html">Pro</a><a href="subscribe/index.html" style="color:var(--green);font-weight:600">Subscribe</a></nav>
 </div></header>
 <style>
 .live{background:var(--ink);color:var(--bg);font-size:14px}
@@ -168,145 +168,63 @@ td.big{font-family:"Space Grotesk",sans-serif;font-size:18px}
 </div></section>
 
 <style>
-.fed{background:var(--mist)}
-.fed p{margin:0 0 12px;max-width:66ch}
-.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-top:16px}
-.stat div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(24px,2.6vw,30px);font-weight:500;line-height:1.1;white-space:nowrap}
-.stat span{font-size:13px;color:var(--mute)}
-.rate{display:grid;grid-template-columns:8em minmax(0,1fr) 6em;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
-.rate .bar{height:14px;background:var(--bg);border-radius:4px;overflow:hidden}
-.rate .bar i{display:block;height:100%;background:var(--green)}
-.rate b{text-align:right}
+.macro{background:var(--mist)}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:10px 0 0;color:var(--mute);font-size:15px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kv b{display:block;font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:500;white-space:nowrap}
+.kv span{font-size:12px;color:var(--mute)}
+@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band fed" id="fed"><div class="wrap two">
-  <div>
-    <h2>The Fed is set to raise rates again on Wednesday</h2>
-    <div class="stat">
-      <div><b>3.75–4.00%</b><span>Fed funds target today</span></div>
-      <div><b>85–89%</b><span>Futures odds of a 0.25-pt hike</span></div>
-      <div><b>11–15%</b><span>Odds of a 0.50-pt hike</span></div>
-    </div>
-  </div>
-  <div>
-    <p>The Fed meets December 8–9 under Chair Kevin Warsh. After a quarter-point hike in September and a hold in October, when two members dissented in favor of hiking, futures price a high chance of another quarter-point increase. The decision lands at 2:00 p.m. ET Wednesday with a new dot plot.</p>
-    <p>Friday's jobs miss likely took a half-point hike off the table, but inflation near 3.7% keeps a quarter-point move in play. The key question is whether the dot plot shows this as the last hike or the start of more.</p>
-    <div aria-label="Fed funds target range over time">
-      <div class="rate"><span>Dec 2025</span><div class="bar"><i style="width:87.5%"></i></div><b class="num">3.50–3.75%</b></div>
-      <div class="rate"><span>Sept 2026</span><div class="bar"><i style="width:93.75%"></i></div><b class="num">3.75–4.00%</b></div>
-      <div class="rate"><span>Dec 9, if hiked</span><div class="bar"><i style="width:100%;opacity:.45"></i></div><b class="num">4.00–4.25%</b></div>
-    </div>
-  </div>
-</div></section>
-
-<style>
-.econ .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
-.card{border:1px solid var(--line);border-radius:14px;padding:22px}
-.card p{margin:10px 0 0;color:var(--mute)}
-.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.kv b{display:block;font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:500;white-space:nowrap}
-.kv span{font-size:13px;color:var(--mute)}
-@media(max-width:760px){.econ .grid{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band econ" id="economy"><div class="wrap">
-  <h2>The economy: fewer jobs, sticky prices</h2>
-  <div class="grid">
+<section class="band macro" id="fed"><div class="wrap">
+  <h2>Fed and economy: fewer jobs, sticky prices, a likely hike</h2>
+  <div class="mgrid">
     <article class="card">
-      <h3>November jobs report</h3>
-      <div class="kv">
-        <div><b class="dn">−6K</b><span>Payrolls</span></div>
-        <div><b>4.0%</b><span>Unemployment</span></div>
-        <div><b>+3.0%</b><span>Wages, y/y</span></div>
-      </div>
-      <p>Unemployment fell from 4.1%, but mostly because the labor force shrank by 178,000 and participation slipped to 61.8%. Revisions cut another 78,000 jobs from September and October, and hotels, restaurants and bars shed more than 26,000. One mixed signal: weekly jobless claims hit a multi-decade low the week before, so layoffs remain rare even as hiring stalls.</p>
+      <h3>The Fed, Dec 9</h3>
+      <div class="kv"><div><b>3.75–4%</b><span>Target now</span></div><div><b>85–89%</b><span>Odds of +0.25</span></div><div><b>11–15%</b><span>Odds of +0.50</span></div></div>
+      <p>The jobs miss likely rules out a half-point move, but inflation near 3.7% keeps a quarter-point hike in play. Watch the dot plot: is this the last hike or the start of more?</p>
+    </article>
+    <article class="card" id="economy">
+      <h3>November jobs</h3>
+      <div class="kv"><div><b class="dn">−6K</b><span>Payrolls</span></div><div><b>4.0%</b><span>Unemployment</span></div><div><b>+3.0%</b><span>Wages, y/y</span></div></div>
+      <p>Unemployment fell mainly because 178,000 people left the labor force, and revisions cut 78,000 earlier jobs. Layoffs are still rare: jobless claims hit a multi-decade low.</p>
     </article>
     <article class="card">
       <h3>Inflation</h3>
-      <div class="kv">
-        <div><b class="dn">3.7%</b><span>CPI, y/y (Sept)</span></div>
-        <div><b>+0.4%</b><span>CPI, m/m (Oct)</span></div>
-        <div><b>+0.3%</b><span>Core, m/m (Oct)</span></div>
-      </div>
-      <p>October prices beat the 0.3% forecast, led by shelter and food. No annual rate was published for October because last year's shutdown left no October 2025 base. Gasoline is up 37.4% from a year ago, and Brent crude has swung between roughly $72 and $114 since the U.S. and Israel attacked Iran in February.</p>
+      <div class="kv"><div><b class="dn">3.7%</b><span>CPI y/y (Sep)</span></div><div><b>+0.4%</b><span>CPI m/m (Oct)</span></div><div><b>+0.3%</b><span>Core m/m</span></div></div>
+      <p>Shelter and food led October. Gasoline is up 37.4% from a year ago with the Iran conflict keeping oil high. November CPI comes out Thursday.</p>
     </article>
   </div>
 </div></section>
 
 <style>
-.house{border-top:1px solid var(--line)}
-.house p{margin:0 0 12px;max-width:66ch}
-.movers{border-top:2px solid var(--ink)}
-.mv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
-.mv b{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:500}
-.mv span{font-size:14px;color:var(--mute)}
+.sect .hrow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.8em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sect .hrow .bar{height:14px;background:var(--mist);border-radius:4px;overflow:hidden}
+.sect .hrow .bar i{display:block;height:100%;background:var(--green)}
+.sect .hrow b{text-align:right}
+.mv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mv b{font-family:"Space Grotesk",sans-serif;font-weight:500}
+.take{margin-top:14px;padding:14px 16px;border-left:4px solid var(--green);background:var(--mist);border-radius:0 12px 12px 0;font-size:15px}
+.take p{margin:4px 0 0}
 </style>
-<section class="band house" id="housing"><div class="wrap two">
-  <div>
-    <h2>Rates and housing: why homebuilders rose on bad news</h2>
-    <p style="margin-top:14px">Lower Treasury yields feed through to mortgage rates quickly, so Friday's weak jobs report was good news for homebuilders. D.R. Horton and Lennar both rose even as the broader market fell.</p>
-    <p>This is a sector I've studied closely. In a corporate finance project, my team benchmarked D.R. Horton against Lennar and PulteGroup. Builders with strong balance sheets can use incentives like mortgage rate buydowns to keep sales moving when rates are high, which makes them especially sensitive to the path of the 10-year yield.</p>
-  </div>
-  <div class="movers">
-    <h3 style="margin:12px 0 4px">Friday's rate-sensitive movers</h3>
-    <div class="mv"><div>D.R. Horton (DHI)<br><span>Largest U.S. homebuilder</span></div><b class="up num">+1.7%</b></div>
-    <div class="mv"><div>Lennar (LEN)<br><span>No. 2 U.S. homebuilder</span></div><b class="up num">+1.0%</b></div>
-    <div class="mv"><div>10-year Treasury yield<br><span>Fell after the jobs report</span></div><b class="up num">5.07% → 5.01%</b></div>
-    <div class="mv"><div>Germany 10-year<br><span>Global yields fell too</span></div><b class="up num">3.22%</b></div>
+<section class="band sect" id="housing"><div class="wrap">
+  <h2>Sectors I cover: homebuilders and the consumer</h2>
+  <div class="mgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <article class="card">
+      <h3>Homebuilders rose on bad news</h3>
+      <p>Weak jobs pushed yields down, and mortgage rates follow the 10-year. Builders that can afford rate buydowns, like D.R. Horton, are the most sensitive to that path.</p>
+      <div style="margin-top:8px"><div class="mv"><span>D.R. Horton (DHI)</span><b class="up">+1.7%</b></div><div class="mv"><span>Lennar (LEN)</span><b class="up">+1.0%</b></div><div class="mv"><span>10-year Treasury</span><b class="up">5.07% → 5.01%</b></div></div>
+    </article>
+    <article class="card" id="consumer">
+      <h3>Shoppers grumble but keep spending</h3>
+      <p>Sentiment is near historic lows, yet all six retailers reporting Nov 24 beat earnings. Forecasters expect the best holiday season since 2021.</p>
+      <div id="hol" style="margin-top:6px"></div>
+      <div class="take"><b>My take</b><p>Off-price retailers and strong direct-to-consumer brands are best placed if hiring keeps cooling.</p></div>
+    </article>
   </div>
 </div></section>
-
-<style>
-.cons{background:var(--mist)}
-.cons p{margin:0 0 12px;max-width:66ch}
-.hrow{display:grid;grid-template-columns:10em minmax(0,1fr) 4.8em;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
-.hrow .bar{height:16px;background:var(--bg);border-radius:4px;overflow:hidden}
-.hrow .bar i{display:block;height:100%;background:var(--green)}
-.hrow b{text-align:right}
-.take{margin-top:20px;padding:18px 20px;border-left:4px solid var(--green);background:var(--bg);border-radius:0 12px 12px 0}
-.take p{margin:6px 0 0}
-</style>
-<section class="band cons" id="consumer"><div class="wrap two">
-  <div>
-    <h2>Consumer watch: shoppers grumble but keep spending</h2>
-    <p style="margin-top:14px">Consumer sentiment sits near historic lows, yet retailers keep beating. On Nov 24, all six retailers that reported closed higher; all six beat on earnings and five raised guidance, with Abercrombie and Kohl's up nearly 20%. Value-focused chains like TJX and Ross keep winning budget-conscious shoppers.</p>
-    <p>EY-Parthenon expects the strongest holiday season since 2021, driven mostly by volume rather than price. Telsey sees direct-to-consumer sales growing about 13%, far faster than stores. The risks: high gas prices, stalled hiring, and possibly higher borrowing costs after Wednesday.</p>
-  </div>
-  <div>
-    <h3>Holiday retail sales growth</h3>
-    <p class="sub">Year-over-year, actual vs. 2026 forecasts</p>
-    <div id="hol" style="margin-top:6px"></div>
-    <div class="take">
-      <h3>My take</h3>
-      <p>Spending is holding up better than sentiment suggests, but the gains are uneven. Off-price retailers and brands with strong direct-to-consumer channels look best positioned if the job market keeps cooling. I'm watching whether retailers hold their guidance after a Fed hike.</p>
-    </div>
-  </div>
-</div></section>
-
-<style>
-.glob{border-top:1px solid var(--line)}
-.glob .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
-.glob p{margin:12px 0 0;color:var(--mute);max-width:62ch}
-.seas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.seas div{border-top:2px solid var(--green);padding-top:8px}
-.seas b{display:block;font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:500}
-.seas span{font-size:13px;color:var(--mute)}
-@media(max-width:760px){.glob .grid{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band glob"><div class="wrap grid">
-  <div>
-    <h2>Global: Asia took the AI hit hardest</h2>
-    <p>Japan's Nikkei 225 fell 2.7% Friday as SoftBank reversed, and South Korea's Kospi dropped 5%, reflecting how heavily both markets lean on chip and AI stocks. European indexes were mixed, and bond yields fell across Germany and the U.K.</p>
-  </div>
-  <div>
-    <h2>December history is on the bulls' side</h2>
-    <div class="seas">
-      <div><b>+1.4%</b><span>Average December gain since 1950</span></div>
-      <div><b>73%</b><span>Share of Decembers that finish higher</span></div>
-      <div><b>2nd half</b><span>When gains usually arrive</span></div>
-    </div>
-    <p>Strength tends to show up after mid-month, so a flat start to December is normal. History is a tendency, not a forecast.</p>
-  </div>
-</div></section>
+<style>@media(max-width:820px){.sect .mgrid{grid-template-columns:minmax(0,1fr)!important}}</style>
 
 <style>
 .subbar{background:light-dark(#00874f,#0b3a25);color:#fff}
@@ -315,8 +233,16 @@ td.big{font-family:"Space Grotesk",sans-serif;font-size:18px}
 .subbar p{margin:6px 0 0;opacity:.92;max-width:60ch}
 .subbar a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#fff;color:#0b0b10;font-weight:600;text-decoration:none}
 </style>
+<style>
+.teenbar{border-block:1px solid var(--line)}
+.teenbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px}
+.teenbar p{margin:4px 0 0;color:var(--mute);max-width:60ch}
+.teenbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--ink);font-weight:600;text-decoration:none}
+</style>
+<section class="band teenbar"><div class="wrap"><div><h2 style="font-size:clamp(22px,2.4vw,28px)">New to investing? Start here.</h2><p>A plain-English guide for teens, with calculators for a first paycheck, a Roth IRA and the true cost of what you buy.</p></div><a href="teens/index.html">Teen starter guide</a></div></section>
+
 <section class="band subbar"><div class="wrap">
-  <div><h2>Get The Weekly Brief every Monday</h2><p>Free by email. Pro ($10 a month) adds full research notes, same-day rating alerts, earnings coverage and six investing tools: DCF valuation, portfolio tracker, position sizer, growth planner, stock scorecard and earnings calendar.</p></div>
+  <div><h2>Get The Weekly Brief every Monday</h2><p>Free by email. Pro ($10 a month) adds full research notes, rating alerts and investing tools.</p></div>
   <a href="subscribe/index.html">See plans</a>
 </div></section>
 
@@ -519,8 +445,8 @@ td.big{font-family:"Space Grotesk",sans-serif;font-size:18px}
 .src .disc{margin-top:18px;max-width:80ch}
 </style>
 <footer class="band src"><div class="wrap">
-  <h3>Sources</h3>
-  <ul id="srcs"></ul>
+  <details><summary style="cursor:pointer;font-weight:600;color:var(--ink);min-height:40px;display:flex;align-items:center">Sources (<span id="srcn"></span>)</summary>
+  <ul id="srcs" style="margin-top:8px"></ul></details>
   <p class="disc">This brief, including its predictions and stock ratings, is personal research and commentary by a student, written for educational purposes. It is not investment advice or a recommendation to buy or sell any security, and it does not consider anyone's personal financial situation. The author may hold positions in securities discussed. Do your own research or consult a licensed professional before investing. Figures come from the sources above and reflect Dec 4, 2026 unless noted; intraday figures (VIX, dollar index, bitcoin) are Friday midday readings. © 2026 The Weekly Brief.</p>
   <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px"><div><div style="font-size:13px">Created by</div><div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:500;color:var(--ink)">Max Nelson</div><div style="font-size:14px">Finance, Bentley University · Research, writing, design and development</div></div><div style="font-size:14px">The Weekly Brief is an independent project.</div></div>
 </div></footer>
@@ -598,7 +524,7 @@ const src=[
   ['FactSet: S&P 500 forward P/E at 3-year low','https://insight.factset.com/lowest-forward-12-month-p/e-ratio-for-the-sp-500-in-more-than-3-years'],
   ['FactSet: Are analysts overestimating 2027 EPS?','https://insight.factset.com/are-industry-analysts-overestimating-sp-500-eps-for-2027?hs_amp=true']
 ];
-document.getElementById('srcs').innerHTML=src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+document.getElementById('srcn').textContent=src.length;document.getElementById('srcs').innerHTML=src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
 
 let tg=[['Deutsche Bank',9000],['Jefferies',9000],['Goldman Sachs',8700],['Morgan Stanley',8700],['Barclays',8700],['Société Générale',8500],['Citigroup',8300],['J.P. Morgan',8200],['Wells Fargo',8200],['My base case',8000,'me'],['Bank of America',7800],['S&P 500 today',7297,'now']];
 const drawTg=()=>{tg[tg.length-1][1]=Math.round(D.idx[0][1]);
