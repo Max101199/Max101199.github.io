@@ -1,0 +1,43 @@
+{
+  "asof": "2026-12-04",
+  "asofLabel": "Fri, Dec 4, 2026",
+  "updated": "2026-12-07",
+  "strip": [
+    ["10-yr Treasury", "5.01%", "−6 bp", "up"],
+    ["Brent crude", "$90.82", "−2.3%", "dn"],
+    ["Gold (Dec 3)", "$3,756", "+2.6%", "up"],
+    ["Bitcoin", "~$50,700", "−6.5%", "dn"],
+    ["VIX", "20.2", "+9.6%", "dn"],
+    ["Dollar index", "104.8", "−0.2%", ""]
+  ],
+  "idx": [
+    ["S&P 500", 7297.07, -1.5, 0.0, 6.6],
+    ["Dow Jones", 50760.79, -0.8, 0.0, 5.6],
+    ["Nasdaq", 24186.78, -2.4, 0.2, 4.1],
+    ["Russell 2000", 2772.90, -0.2, 0.8, 11.7]
+  ],
+  "spx": [
+    ["Nov 20", 6910],
+    ["Nov 26", 7182.78],
+    ["Nov 27", 7297.49],
+    ["Dec 1", 7404.20],
+    ["Dec 2", 7401.26],
+    ["Dec 3", 7405.98],
+    ["Dec 4", 7297.07]
+  ],
+  "prices": {
+    "WMT": [126.04, "Dec 3"],
+    "TJX": [136.32, "Dec 1"],
+    "NVDA": [138.81, "Dec 4"],
+    "DHI": [147.10, "Dec 3"],
+    "LEN": [82.28, "Nov 30"],
+    "NKE": [34.94, "Dec 3"],
+    "LULU": [103.14, "Dec 3"]
+  },
+  "calls": [
+    {"text": "Fed hikes 0.25 points on Dec 9", "why": "Matches futures pricing; the jobs miss rules out 0.50.", "due": "Dec 9", "status": "open", "result": ""},
+    {"text": "Lululemon cuts its full-year outlook again on Dec 8", "why": "Heavier clearance in Q3 points to margin pressure into the holidays.", "due": "Dec 8", "status": "open", "result": ""},
+    {"text": "10-year yield stays between 4.75% and 5.25% through Q1 2027", "why": "Weak hiring pulls it down; sticky inflation holds it up.", "due": "Mar 31", "status": "open", "result": ""},
+    {"text": "Russell 2000 beats the S&P 500 in 2027", "why": "Small caps are already leading in 2026 and are less exposed to the AI trade.", "due": "Dec 31, 2027", "status": "open", "result": ""}
+  ]
+}

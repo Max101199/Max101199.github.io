@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro Tools | The Weekly Brief</title>
+<meta name="description" content="Pro tools from The Weekly Brief: DCF valuation, portfolio tracker, position sizer, growth planner, stock scorecard and earnings calendar.">
+<meta name="theme-color" content="#00a862">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2300a862%27/%3E%3Cpath d=%27M14 44 L26 32 L34 38 L50 20%27 stroke=%27white%27 stroke-width=%276%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="claude:search" content="Members-only investing tools page for a stock market newsletter. It has a DCF valuation calculator with a sensitivity table, a portfolio tracker that flags holdings against the author's ratings, a position size and risk calculator, a compound growth planner with a chart, a weighted stock scorecard and an earnings calendar with countdowns, behind an access-code screen. Styled like a financial terminal in white, black and green.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<script src="../config.js"></script>
+<style>
+/* VOICE work: an analyst's toolkit, dense and exact
+   IDEA the toolbar of a research terminal, one tool at a time
+   PICTURE each tool's live result drawn large beside its inputs
+   COLOUR white, ink #0b0b10, signal green, loss red, mist; night #07130d
+   TYPE Space Grotesk 500 + Inter
+   LAYOUT tool tabs across the top, inputs left, result right; phone: result first */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#4f5a55,#9db3a6);--green:light-dark(#00874f,#2fd18a);--red:light-dark(#c81e33,#ff6b7a);--mist:light-dark(#eafaf2,#0d2118);--line:light-dark(#dde6e1,#1d3529);--field:light-dark(#00a862,#0b3a25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.up{color:var(--green)}.dn{color:var(--red)}.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+input,select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--field);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px;text-decoration:none}
+.logo span{color:var(--green)}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+.links a,.links button{text-decoration:none;color:var(--mute);font:500 16px Inter,sans-serif;padding:6px 0;background:none;border:0;cursor:pointer}
+.links a[aria-current]{color:var(--ink)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--field);color:#fff;vertical-align:middle}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="../index.html">The Weekly Brief<span>.</span></a>
+  <div class="links"><a href="../index.html">This week</a><a href="../research/index.html">Stock research</a><a href="../archive/index.html">Archive</a><a href="index.html" aria-current="page">Pro tools <span class="pill">PRO</span></a><button type="button" id="lockbtn" hidden>Lock</button></div>
+</div></nav>
+
+<style>
+.gate{min-height:calc(100vh - 70px);display:grid;place-items:center;background:var(--mist)}
+.gate .card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px);max-width:520px;width:100%;box-shadow:0 20px 50px -30px rgba(0,0,0,.4)}
+.gate h1{font-size:clamp(28px,4vw,38px)}
+.gate p{color:var(--mute);margin:10px 0 0}
+.gate ul{margin:16px 0 0;padding-left:20px;color:var(--mute)}
+.gate form{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.gate form input{flex:1;min-width:12em}
+.gate .err{color:var(--red);font-size:14px;min-height:22px;margin-top:6px}
+.gate .alt{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+</style>
+<section class="band gate" id="gate"><div class="card">
+  <span class="pill">PRO</span>
+  <h1 style="margin-top:12px">Pro tools are for members</h1>
+  <p>Six research tools I use for my own analysis, built for Pro subscribers:</p>
+  <ul><li>DCF valuation with a sensitivity table</li><li>Portfolio tracker that flags holdings I rate Sell</li><li>Position size and risk calculator</li><li>Compound growth planner</li><li>Weighted stock scorecard</li><li>Earnings and events calendar</li></ul>
+  <form id="gform"><label for="code" style="width:100%">Member access code</label><input id="code" autocomplete="off" placeholder="From your welcome email"><button class="btn" type="submit">Unlock</button></form>
+  <div class="err" id="gerr" aria-live="polite"></div>
+  <div class="alt">Not a member? <a href="../subscribe/index.html"><b>Go Pro for $10 a month</b></a></div>
+</div></section>
+
+<div id="app" hidden>
+<style>
+.hero h1{font-size:clamp(30px,4vw,44px)}
+.hero p{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:20px;scroll-snap-type:x mandatory}
+.tabs button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(min-width:900px){.tabs{flex-wrap:wrap;overflow:visible}}
+.tool{display:none}.tool.on{display:block}
+.tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:8px}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;background:var(--mist);border-radius:16px;padding:20px}
+.ins .full{grid-column:1/-1}
+.ins small{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+.out{border-top:2px solid var(--ink);padding-top:14px}
+.big{font-family:"Space Grotesk",sans-serif;font-size:clamp(44px,6vw,68px);font-weight:500;letter-spacing:-.03em;line-height:1}
+.cap{font-size:14px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:16px}
+.kpis div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpis b{display:block;font-family:"Space Grotesk",sans-serif;font-size:21px;font-weight:500;white-space:nowrap}
+.kpis span{font-size:12px;color:var(--mute)}
+.verdict{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--mist);font-weight:500}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:12px;color:var(--mute);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.sens td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sens td.me{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.fig{position:relative;height:260px;margin-top:14px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:12px Inter,sans-serif;fill:var(--mute)}
+.rt{display:inline-block;padding:2px 8px;border-radius:5px;font-weight:700;font-size:12px;color:#fff}
+.rt.Buy{background:#00874f}.rt.Hold{background:#6b6f76}.rt.Sell{background:#c81e33}
+.bar{height:12px;background:var(--mist);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+@media(max-width:860px){.tw{grid-template-columns:minmax(0,1fr)}.out{order:-1}}
+@media(max-width:420px){.ins{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="wrap">
+  <h1>Pro</h1>
+  <p>Research notes, alerts and tools for members. Your portfolio and inputs are saved on this device only and never leave it.</p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-t="home">Overview</button>
+    <button role="tab" aria-selected="false" data-t="notes">Research notes</button>
+    <button role="tab" aria-selected="false" data-t="dcf">DCF valuation</button>
+    <button role="tab" aria-selected="false" data-t="port">Portfolio tracker</button>
+    <button role="tab" aria-selected="false" data-t="size">Position sizer</button>
+    <button role="tab" aria-selected="false" data-t="grow">Growth planner</button>
+    <button role="tab" aria-selected="false" data-t="score">Stock scorecard</button>
+    <button role="tab" aria-selected="false" data-t="cmp">Compare stocks</button>
+    <button role="tab" aria-selected="false" data-t="cal">Earnings calendar</button>
+  </div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+
+<section class="tool on" id="t-home" role="tabpanel" aria-label="Overview">
+  <style>
+  .ov{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+  .nextev{background:var(--field);color:#fff;border-radius:16px;padding:22px}
+  .nextev .cap{color:#fff;opacity:.85}
+  .nextev .when{font-family:"Space Grotesk",sans-serif;font-size:clamp(40px,5vw,56px);font-weight:500;line-height:1;margin:8px 0}
+  .feed{list-style:none;padding:0;margin:8px 0 0}
+  .feed li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .feed .d{font-size:13px;color:var(--mute);white-space:nowrap}
+  .feed .k{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--mist);color:var(--green);margin-right:6px;vertical-align:1px}
+  .rsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+  .rsum div{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .rsum b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:500}
+  .snap{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+  .ql{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .ql button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+  @media(max-width:860px){.ov{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <div class="ov">
+    <div>
+      <div class="nextev" id="h-next"></div>
+      <div class="panel" style="margin-top:22px;border-top:2px solid var(--ink);padding-top:12px">
+        <h3>Alerts and rating changes</h3>
+        <p class="cap" style="margin:2px 0 0">Pro members also get each of these by email the day it happens.</p>
+        <ul class="feed" id="h-feed"></ul>
+      </div>
+    </div>
+    <div>
+      <div style="border-top:2px solid var(--ink);padding-top:12px">
+        <h3>My coverage</h3>
+        <div class="rsum" id="h-rsum"></div>
+        <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Stock</th><th>Rating</th><th>Price</th><th>Base target</th><th>Upside</th></tr></thead><tbody id="h-cov"></tbody></table></div>
+      </div>
+      <div class="snap" id="h-port"></div>
+      <div class="ql"><button type="button" data-go="notes">Read research notes</button><button type="button" data-go="cmp">Compare stocks</button><button type="button" data-go="dcf">Run a DCF</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="t-notes" role="tabpanel" aria-label="Research notes">
+  <style>
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+  .chips button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .chips .dot{width:9px;height:9px;border-radius:50%}
+  .nhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-top:22px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+  .nhead h2{font-size:clamp(26px,3.4vw,36px)}
+  .scen{margin-top:18px}
+  .sbar{position:relative;height:60px;margin:34px 6px 8px}
+  .sbar .ln{position:absolute;left:0;right:0;top:28px;height:4px;border-radius:2px;background:linear-gradient(90deg,#c81e33,#a9b0ad,#00874f)}
+  .sbar .mk{position:absolute;top:18px;width:4px;height:24px;border-radius:2px;transform:translateX(-50%);background:var(--ink)}
+  .sbar .tx{position:absolute;transform:translateX(-50%);font-size:13px;text-align:center;white-space:nowrap}
+  .sbar .tx b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;font-weight:500}
+  .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px}
+  .cases div{border:1px solid var(--line);border-radius:14px;padding:16px}
+  .cases div.base{border:2px solid var(--ink)}
+  .cases h3{display:flex;justify-content:space-between;font-size:17px;gap:10px}
+  .cases p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+  .ncols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;margin-top:24px}
+  .ncols h3{font-size:17px;margin-bottom:4px}
+  .ncols p,.ncols ul{margin:0;color:var(--mute);font-size:15px}
+  .ncols ul{padding-left:18px}
+  .change{margin-top:22px;padding:16px 18px;border-left:4px solid var(--green);background:var(--mist);border-radius:0 12px 12px 0}
+  @media(max-width:760px){.cases,.ncols{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <div class="chips" id="n-chips" role="group" aria-label="Choose a stock"></div>
+  <div id="n-body"></div>
+</section>
+
+<section class="tool" id="t-dcf" role="tabpanel" aria-label="DCF valuation">
+  <div class="tw">
+    <div class="ins">
+      <div class="full"><h3>Discounted cash flow</h3><p class="cap" style="margin:4px 0 0">What a stock is worth today based on the cash it will generate. Sample inputs shown; replace with the company's numbers.</p></div>
+      <div><label for="d-fcf">Free cash flow now ($M)</label><input id="d-fcf" type="number" value="1000" step="10"></div>
+      <div><label for="d-g">Growth, years 1–5 (%)</label><input id="d-g" type="number" value="8" step="0.5"></div>
+      <div><label for="d-g2">Growth, years 6–10 (%)</label><input id="d-g2" type="number" value="5" step="0.5"></div>
+      <div><label for="d-tg">Terminal growth (%)</label><input id="d-tg" type="number" value="2.5" step="0.25"><small>Usually 2–3%, near GDP</small></div>
+      <div><label for="d-r">Discount rate / WACC (%)</label><input id="d-r" type="number" value="9" step="0.25"></div>
+      <div><label for="d-nd">Net debt ($M)</label><input id="d-nd" type="number" value="1500" step="10"><small>Debt minus cash; negative if net cash</small></div>
+      <div><label for="d-sh">Shares outstanding (M)</label><input id="d-sh" type="number" value="400" step="1"></div>
+      <div><label for="d-px">Current share price ($)</label><input id="d-px" type="number" value="45" step="0.01"></div>
+      <div class="full"><label for="d-mos">Margin of safety (%)</label><input id="d-mos" type="number" value="25" step="5" min="0" max="80"><small>How far below fair value you'd want to buy, to allow for being wrong</small></div>
+    </div>
+    <div class="out">
+      <div class="cap">Intrinsic value per share</div>
+      <div class="big num" id="d-val">$0</div>
+      <div class="kpis">
+        <div><b id="d-up" class="num">0%</b><span>Upside vs. price</span></div>
+        <div><b id="d-buy" class="num">$0</b><span>Buy below</span></div>
+        <div><b id="d-impl" class="num">0%</b><span>Growth priced in</span></div>
+        <div><b id="d-tvp" class="num">0%</b><span>Value from terminal</span></div>
+      </div>
+      <div class="verdict" id="d-ver"></div>
+      <p class="note" id="d-rev" style="font-size:15px;color:var(--ink)"></p>
+      <h3 style="font-size:16px;margin-top:20px">Sensitivity: value per share</h3>
+      <p class="cap" style="margin:2px 0 8px">Discount rate down the side, terminal growth across the top. Green beats today's price.</p>
+      <div class="scroll"><table class="sens" id="d-sens"></table></div>
+      <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center">Year-by-year cash flows</summary><div class="scroll"><table id="d-proj"></table></div></details>
+      <p class="note">A DCF is only as good as its inputs. If most of the value comes from the terminal value, small changes in assumptions swing the answer a lot.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="t-port" role="tabpanel" aria-label="Portfolio tracker">
+  <div class="tw">
+    <div class="ins">
+      <div class="full"><h3>Add a holding</h3><p class="cap" style="margin:4px 0 0">Covered stocks fill in their price automatically. For others, enter the current price.</p></div>
+      <div><label for="p-t">Ticker</label><input id="p-t" maxlength="6" placeholder="WMT" autocomplete="off"></div>
+      <div><label for="p-s">Shares</label><input id="p-s" type="number" min="0" step="any" placeholder="10"></div>
+      <div><label for="p-c">Cost per share ($)</label><input id="p-c" type="number" min="0" step="any" placeholder="110"></div>
+      <div><label for="p-p">Current price ($)</label><input id="p-p" type="number" min="0" step="any" placeholder="Auto for covered"></div>
+      <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="p-add" type="button">Add holding</button><button class="btn ghost" id="p-ex" type="button">Load example</button><button class="btn ghost" id="p-clr" type="button">Clear all</button></div>
+      <details class="full"><summary style="cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center">Import or export</summary><p class="cap" style="margin:4px 0 6px">One holding per line: ticker, shares, cost per share. Paste from a spreadsheet or your broker's export.</p><textarea id="p-csv" rows="4" style="width:100%;font:15px ui-monospace,monospace;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)" placeholder="WMT, 20, 110&#10;NVDA, 15, 120"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="p-imp" type="button">Import (replace)</button><button class="btn ghost" id="p-copy" type="button">Copy my holdings</button></div><p class="cap" id="p-io" aria-live="polite" style="margin-top:6px"></p></details>
+    </div>
+    <div class="out">
+      <div class="cap">Total value</div>
+      <div class="big num" id="p-tot">$0</div>
+      <div class="kpis"><div><b id="p-pl" class="num">$0</b><span>Total gain / loss</span></div><div><b id="p-plp" class="num">0%</b><span>Total return</span></div><div><b id="p-day" class="num">—</b><span>Today</span></div><div><b id="p-tup" class="num">—</b><span>Upside to my targets</span></div></div>
+      <div class="verdict" id="p-flag">Add holdings to see how they line up with my ratings.</div>
+      <h3 style="font-size:16px;margin-top:18px">Allocation</h3>
+      <div id="p-alloc" style="margin-top:6px"></div>
+      <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Ticker</th><th>Value</th><th>Weight</th><th>Today</th><th>Gain/loss</th><th>My rating</th><th></th></tr></thead><tbody id="p-rows"></tbody></table></div>
+      <p class="note" id="p-asof"></p>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="t-size" role="tabpanel" aria-label="Position sizer">
+  <div class="tw">
+    <div class="ins">
+      <div class="full"><h3>Position size and risk</h3><p class="cap" style="margin:4px 0 0">Size a trade so a stop-out costs only the share of your account you choose. Works for long and short trades.</p></div>
+      <div><label for="s-a">Account size ($)</label><input id="s-a" type="number" value="10000" step="100"></div>
+      <div><label for="s-r">Risk per trade (%)</label><input id="s-r" type="number" value="1" step="0.25"><small>Many traders use 0.5–2%</small></div>
+      <div><label for="s-e">Entry price ($)</label><input id="s-e" type="number" value="126" step="0.01"></div>
+      <div><label for="s-st">Stop-loss price ($)</label><input id="s-st" type="number" value="118" step="0.01"><small>Below entry for a long, above for a short</small></div>
+      <div><label for="s-tp">Target price ($)</label><input id="s-tp" type="number" value="140" step="0.01"></div>
+      <div><label for="s-mx">Max position (% of account)</label><input id="s-mx" type="number" value="25" step="5" min="1" max="100"><small>Caps any single bet</small></div>
+    </div>
+    <div class="out">
+      <div class="cap" id="s-dir">Shares to buy</div>
+      <div class="big num" id="s-sh">0</div>
+      <div class="kpis"><div><b id="s-pos" class="num">$0</b><span>Position size</span></div><div><b id="s-pct" class="num">0%</b><span>Of account</span></div><div><b id="s-risk" class="num">$0</b><span>Lost if stopped</span></div><div><b id="s-rr" class="num">0</b><span>Reward : risk</span></div></div>
+      <div class="verdict" id="s-ver"></div>
+      <h3 style="font-size:16px;margin-top:18px">Price levels</h3>
+      <div class="scroll"><table id="s-lad"></table></div>
+      <p class="note">1R is the amount you risk per share. Many traders take partial profits at 2R and move the stop to break-even.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="t-grow" role="tabpanel" aria-label="Growth planner">
+  <div class="tw">
+    <div class="ins">
+      <div class="full"><h3>Compound growth planner</h3><p class="cap" style="margin:4px 0 0">See how steady investing grows, what fees and inflation cost you, and what it takes to hit a goal.</p></div>
+      <div><label for="g-i">Starting amount ($)</label><input id="g-i" type="number" value="2000" step="100"></div>
+      <div><label for="g-m">Monthly contribution ($)</label><input id="g-m" type="number" value="200" step="25"></div>
+      <div><label for="g-up">Raise contributions each year (%)</label><input id="g-up" type="number" value="3" step="0.5"><small>As your income grows</small></div>
+      <div><label for="g-r">Annual return (%)</label><input id="g-r" type="number" value="8" step="0.5"><small>U.S. stocks have averaged about 10% a year long-term</small></div>
+      <div><label for="g-y">Years</label><input id="g-y" type="number" value="30" min="1" max="60"></div>
+      <div><label for="g-f">Annual fees (%)</label><input id="g-f" type="number" value="0.5" step="0.05"></div>
+      <div><label for="g-inf">Inflation (%)</label><input id="g-inf" type="number" value="3" step="0.25"></div>
+      <div><label for="g-goal">Goal ($)</label><input id="g-goal" type="number" value="1000000" step="50000"></div>
+    </div>
+    <div class="out">
+      <div class="cap" id="g-cap">Value after 30 years</div>
+      <div class="big num" id="g-end">$0</div>
+      <div class="kpis"><div><b id="g-real" class="num">$0</b><span>In today's dollars</span></div><div><b id="g-c" class="num">$0</b><span>You put in</span></div><div><b id="g-gr" class="num">$0</b><span>Growth earned</span></div><div><b id="g-fee" class="num">$0</b><span>Lost to fees</span></div></div>
+      <div class="fig"><svg id="g-svg" role="img" aria-label="Chart of contributions and growth over time"></svg></div>
+      <div class="verdict" id="g-ver"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="t-score" role="tabpanel" aria-label="Stock scorecard">
+  <div class="tw">
+    <div class="ins">
+      <div class="full"><h3>Weight what matters to you</h3><p class="cap" style="margin:4px 0 0">I score each covered stock 1 to 5 on six factors. Pick an investing style or set the weights yourself.</p></div>
+      <div class="full" id="sc-pre" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <div id="sc-w" class="full" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px"></div>
+    </div>
+    <div class="out">
+      <div class="cap">Your top-ranked stock</div>
+      <div class="big" id="sc-top">—</div>
+      <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Stock</th><th style="width:40%">Score</th><th></th><th>My rating</th></tr></thead><tbody id="sc-rows"></tbody></table></div>
+      <h3 style="font-size:16px;margin-top:20px">Factor breakdown</h3>
+      <div class="scroll"><table id="sc-grid"></table></div>
+      <p class="note">Factor scores are my own judgments as of Dec 7, 2026, from the research behind each rating. 5 is best on every factor.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="t-cmp" role="tabpanel" aria-label="Compare stocks">
+  <style>
+  .cmpf{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--mist);border-radius:16px;padding:18px}
+  .cmpf div{flex:1;min-width:8em}
+  .cmpt td,.cmpt th{font-size:15px}
+  .cmpt tbody th{text-align:left;font-weight:500;color:var(--mute);font-size:14px}
+  .cmpt td{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cmpt td.best{font-weight:700;color:var(--green)}
+  .cmpt thead th{font-size:18px;color:var(--ink);font-family:"Space Grotesk",sans-serif;font-weight:500}
+  </style>
+  <h3>Compare up to three stocks</h3>
+  <p class="cap" style="margin:4px 0 12px">Any U.S. ticker works when live data is on. Otherwise, compare the stocks I cover.</p>
+  <form class="cmpf" id="c-form">
+    <div><label for="c1">Stock 1</label><input id="c1" maxlength="6" value="WMT" autocomplete="off"></div>
+    <div><label for="c2">Stock 2</label><input id="c2" maxlength="6" value="TJX" autocomplete="off"></div>
+    <div><label for="c3">Stock 3</label><input id="c3" maxlength="6" value="LULU" autocomplete="off"></div>
+    <button class="btn" type="submit">Compare</button>
+  </form>
+  <div class="scroll" style="margin-top:16px"><table class="cmpt" id="c-tab"></table></div>
+  <p class="note" id="c-note"></p>
+</section>
+
+<section class="tool" id="t-cal" role="tabpanel" aria-label="Earnings calendar">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px">
+    <div><h3>Earnings and events</h3><p class="cap" style="margin:4px 0 0">Countdowns use today's date. Dates marked "est." haven't been confirmed by the company yet.</p></div>
+    <div class="tabs" id="cal-f" role="group" aria-label="Filter events" style="margin:0;padding:0"><button type="button" aria-selected="true" data-f="all">All</button><button type="button" aria-selected="false" data-f="mine">My holdings</button><button type="button" aria-selected="false" data-f="up">Upcoming only</button></div>
+  </div>
+  <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Date</th><th>Event</th><th>Stock</th><th>My rating</th><th>Countdown</th><th></th></tr></thead><tbody id="cal-rows"></tbody></table></div>
+  <p class="note" id="cal-note"></p>
+</section>
+
+</div></main>
+</div>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{margin:0;max-width:80ch}
+</style>
+<footer class="band"><div class="wrap"><p>Pro tools are for education and planning. They don't account for your full financial situation and aren't investment advice. © 2026 The Weekly Brief.</p><p class="credit" style="margin-top:10px">Site created by <b style="color:var(--ink)">Max Nelson</b> · Finance, Bentley University</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const money=(v,d=0)=>(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+'%';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- gate ---------- */
+const sha=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toUpperCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const open_=()=>{$('gate').hidden=true;$('app').hidden=false;$('lockbtn').hidden=false;start()};
+$('gform').addEventListener('submit',async e=>{e.preventDefault();const h=await sha($('code').value);if(h===(window.SITE||{}).proCodeHash){store.set('wb-pro',h);open_()}else{$('gerr').textContent="That code doesn't match. Check your welcome email."}});
+$('lockbtn').addEventListener('click',()=>{try{localStorage.removeItem('wb-pro')}catch(e){}location.reload()});
+
+/* ---------- shared data ---------- */
+const RATED={WMT:['Walmart','Buy'],TJX:['TJX','Buy'],NVDA:['Nvidia','Hold'],DHI:['D.R. Horton','Hold'],LEN:['Lennar','Hold'],NKE:['Nike','Hold'],LULU:['Lululemon','Sell']};
+let PRICES={WMT:[126.04,'Dec 3'],TJX:[136.32,'Dec 1'],NVDA:[138.81,'Dec 4'],DHI:[147.10,'Dec 3'],LEN:[82.28,'Nov 30'],NKE:[34.94,'Dec 3'],LULU:[103.14,'Dec 3']};
+let started=false;
+const start=()=>{if(started)return;started=true;
+  fetch('../data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.prices)PRICES=j.prices}).catch(()=>{}).finally(()=>{drawPort();home();note(curNote||'LULU')});
+  dcf();drawPort();size();grow();scoreUI();cal();home();note(store.get('wb-note','LULU'));cmp();
+  live();setInterval(live,((window.SITE||{}).refreshSeconds||60)*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)live()});
+};
+
+/* ---------- tabs ---------- */
+const tabs=$('tabs');
+const show=t=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.tool').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));store.set('wb-tab',t);if(t==='grow')grow()};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...tabs.querySelectorAll('button')],i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true'),n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();show(n.dataset.t)});
+
+/* ---------- DCF ---------- */
+const proj=(fcf,g1,g2,tg,r)=>{let f=fcf,pv=0;const rows=[];for(let y=1;y<=10;y++){f*=1+(y<=5?g1:g2)/100;const d=f/Math.pow(1+r/100,y);pv+=d;rows.push([y,f,d])}
+  if(r<=tg)return null;const tv=f*(1+tg/100)/((r-tg)/100),tvp=tv/Math.pow(1+r/100,10);return{pv,tv,tvp,rows}};
+const val=(fcf,g1,g2,tg,r,nd,sh)=>{const o=proj(fcf,g1,g2,tg,r);if(!o)return null;const ev=o.pv+o.tvp;return{ev,tvShare:o.tvp/ev,ps:(ev-nd)/sh,o}};
+const dIds=['d-fcf','d-g','d-g2','d-tg','d-r','d-nd','d-sh','d-px','d-mos'];
+const dcf=()=>{const v=dIds.map(i=>+$(i).value);store.set('wb-dcf2',v);const[fcf,g1,g2,tg,r,nd,sh,px,mos]=v;
+  const o=val(fcf,g1,g2,tg,r,nd,sh);
+  if(!o||!sh||!(px>0)){$('d-val').textContent='—';$('d-ver').textContent='The discount rate must be higher than terminal growth, and shares and price must be above zero.';$('d-sens').innerHTML='';$('d-proj').innerHTML='';$('d-rev').textContent='';return}
+  const up=(o.ps/px-1)*100,buy=o.ps*(1-Math.min(90,Math.max(0,mos))/100);
+  $('d-val').textContent=money(o.ps,2);$('d-up').textContent=pct(up);$('d-up').className='num '+(up>=0?'up':'dn');
+  $('d-buy').textContent=money(buy,2);$('d-buy').className='num '+(px<=buy?'up':'');
+  $('d-tvp').textContent=(o.tvShare*100).toFixed(0)+'%';
+  /* reverse DCF: one growth rate for all 10 years that makes value = price */
+  const f=g=>{const q=val(fcf,g,g,tg,r,nd,sh);return q?q.ps-px:NaN};let lo=-40,hi=80,impl=null;
+  if(fcf>0&&f(lo)<0&&f(hi)>0){for(let k=0;k<60;k++){const mid=(lo+hi)/2;if(f(mid)>0)hi=mid;else lo=mid}impl=(lo+hi)/2}
+  $('d-impl').textContent=impl==null?'—':pct(impl);
+  const avg=(Math.pow((1+g1/100),5)*Math.pow((1+g2/100),5))**(1/10)*100-100;
+  $('d-rev').innerHTML=impl==null?'':`<b>Reverse DCF:</b> at ${money(px,2)}, the market is pricing in about <b>${impl.toFixed(1)}%</b> free-cash-flow growth a year for 10 years. Your inputs assume about ${avg.toFixed(1)}%. ${impl>avg+1?'The market is more optimistic than you are.':impl<avg-1?'You are more optimistic than the market.':'You and the market roughly agree.'}`;
+  $('d-ver').textContent=px<=buy?`Below your buy price: the stock trades ${Math.abs((px/o.ps-1)*100).toFixed(0)}% under fair value, inside your ${mos}% margin of safety.`:up>0?`Undervalued, but not by enough: you'd want to pay ${money(buy,2)} or less for a ${mos}% margin of safety.`:`Overvalued on these inputs: the price is about ${Math.abs(up).toFixed(0)}% above what the cash flows support.`;
+  const rs=[r-1,r-.5,r,r+.5,r+1],ts=[tg-1,tg-.5,tg,tg+.5,tg+1];
+  $('d-sens').innerHTML=`<thead><tr><th>WACC \\ TG</th>${ts.map(t=>`<th>${t.toFixed(1)}%</th>`).join('')}</tr></thead><tbody>${rs.map(rr=>`<tr><th style="text-align:left">${rr.toFixed(1)}%</th>${ts.map(t=>{const q=val(fcf,g1,g2,t,rr,nd,sh);if(!q)return '<td>—</td>';const u=(q.ps/px-1)*100,a=Math.min(.55,Math.abs(u)/80);return `<td class="${rr===r&&t===tg?'me':''}" style="background:${u>=0?`rgba(0,168,98,${a})`:`rgba(200,30,51,${a})`}">${money(q.ps,0)}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+  $('d-proj').innerHTML=`<thead><tr><th>Year</th><th>Growth</th><th>Free cash flow ($M)</th><th>Present value ($M)</th></tr></thead><tbody>${o.o.rows.map(([y,c,d])=>`<tr><td>${y}</td><td class="num">${(y<=5?g1:g2).toFixed(1)}%</td><td class="num">${money(c,0)}</td><td class="num">${money(d,0)}</td></tr>`).join('')}<tr><td><b>Terminal</b></td><td class="num">${tg.toFixed(1)}%</td><td class="num">${money(o.o.tv,0)}</td><td class="num">${money(o.o.tvp,0)}</td></tr><tr><td><b>Total</b></td><td></td><td class="num">EV ${money(o.ev,0)}</td><td class="num">− net debt ${money(nd,0)}</td></tr></tbody>`;
+};
+const dSaved=store.get('wb-dcf2',null)||store.get('wb-dcf',null);if(dSaved)dIds.forEach((i,k)=>{if(dSaved[k]!=null)$(i).value=dSaved[k]});
+dIds.forEach(i=>$(i).addEventListener('input',dcf));
+
+/* ---------- portfolio ---------- */
+let port=store.get('wb-port',[]);
+const priceOf=h=>LQ[h.t]?LQ[h.t][0]:RATED[h.t]&&PRICES[h.t]?+PRICES[h.t][0]:+h.p||0;
+const drawPort=()=>{
+  store.set('wb-port',port);
+  const rows=port.map(h=>{const p=priceOf(h),v=p*h.s,c=h.c*h.s,d=LQ[h.t]&&LQ[h.t][2]!=null?LQ[h.t][2]*h.s:null;return{...h,p,v,pl:v-c,plp:c?(v/c-1)*100:0,d}});
+  const tot=rows.reduce((a,r)=>a+r.v,0),cost=rows.reduce((a,r)=>a+r.c*r.s,0);
+  $('p-tot').textContent=money(tot,2);$('p-pl').textContent=money(tot-cost,2);$('p-pl').className='num '+(tot>=cost?'up':'dn');
+  $('p-plp').textContent=cost?pct((tot/cost-1)*100):'0%';
+  const dd=rows.filter(r=>r.d!=null);const day=dd.reduce((a,r)=>a+r.d,0);
+  $('p-day').textContent=dd.length?money(day,0):'—';$('p-day').className='num '+(dd.length?(day>=0?'up':'dn'):'');
+  const cov=rows.filter(r=>NOTES[r.t]),cv=cov.reduce((a,r)=>a+r.v,0),tu=cv?cov.reduce((a,r)=>a+r.v*(NOTES[r.t].base/r.p-1)*100,0)/cv:null;
+  $('p-tup').textContent=tu==null?'—':pct(tu,0);$('p-tup').className='num '+(tu==null?'':tu>=0?'up':'dn');
+  const sorted=rows.sort((a,b)=>b.v-a.v);
+  $('p-alloc').innerHTML=sorted.length?sorted.map(r=>{const w=tot?r.v/tot*100:0,col=RATED[r.t]?(RATED[r.t][1]==='Buy'?'#00874f':RATED[r.t][1]==='Sell'?'#c81e33':'#6b6f76'):'var(--ink)';return `<div style="display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;padding:5px 0;font-size:14px"><b>${esc(r.t)}</b><div class="bar" style="height:14px"><i style="width:${w}%;background:${col}"></i></div><span class="num" style="text-align:right">${w.toFixed(1)}%</span></div>`}).join('')+`<p class="cap" style="margin:6px 0 0">Bar color shows my rating: green Buy, gray Hold, red Sell, black not covered.</p>`:'<p class="cap">Your allocation appears here.</p>';
+  $('p-rows').innerHTML=sorted.length?sorted.map(r=>`<tr><td><b>${esc(r.t)}</b><br><span class="cap">${r.s} @ ${money(r.c,2)}</span></td><td class="num">${money(r.v,0)}</td><td class="num">${tot?(r.v/tot*100).toFixed(1):0}%</td><td class="num ${r.d==null?'':r.d>=0?'up':'dn'}">${r.d==null?'—':money(r.d,0)}</td><td class="num ${r.pl>=0?'up':'dn'}">${pct(r.plp)}</td><td>${RATED[r.t]?`<span class="rt ${RATED[r.t][1]}">${RATED[r.t][1]}</span>`:'<span class="cap">Not covered</span>'}</td><td><button class="btn ghost" style="min-height:36px;padding:0 10px" data-del="${esc(r.id)}" aria-label="Remove ${esc(r.t)}">✕</button></td></tr>`).join(''):`<tr><td colspan="7" class="cap" style="text-align:center;padding:20px">No holdings yet. Add one, or load the example.</td></tr>`;
+  const sells=rows.filter(r=>RATED[r.t]&&RATED[r.t][1]==='Sell'),big=rows.filter(r=>tot&&r.v/tot>.25),n=rows.length;
+  const msgs=[];if(sells.length)msgs.push(`You hold ${sells.map(r=>r.t).join(', ')}, which I rate Sell.`);if(big.length)msgs.push(`${big.map(r=>r.t).join(', ')} ${big.length>1?'are each':'is'} over 25% of your portfolio, a concentration risk.`);if(n>0&&n<5)msgs.push(`With only ${n} holding${n>1?'s':''}, one bad stock can move your whole portfolio.`);
+  $('p-flag').textContent=n?(msgs.join(' ')||'No red flags: nothing you hold is rated Sell, no position is over 25%, and you are reasonably diversified.'):'Add holdings to see how they line up with my ratings.';
+  const dates=[...new Set(rows.filter(r=>LQ[r.t]||RATED[r.t]).map(r=>(LQ[r.t]||PRICES[r.t])[1]))];
+  $('p-asof').textContent=(dates.length?`Prices: ${dates.join(', ')}. `:'')+(KEY?'':'Uncovered stocks use the price you entered until live data is on. ')+'Saved on this device only.';
+  try{home();cal()}catch(e){}
+};
+$('p-t').addEventListener('input',()=>{const t=$('p-t').value.trim().toUpperCase();if(RATED[t]&&PRICES[t]){$('p-p').value=PRICES[t][0];$('p-p').disabled=true}else{$('p-p').disabled=false}});
+$('p-add').addEventListener('click',()=>{const t=$('p-t').value.trim().toUpperCase().replace(/[^A-Z.]/g,''),s=+$('p-s').value,c=+$('p-c').value,p=+$('p-p').value;
+  if(!t||!(s>0)||!(c>0)||(!RATED[t]&&!KEY&&!(p>0))){$('p-flag').textContent='Enter a ticker, shares, cost and (for uncovered stocks) the current price.';return}
+  const ex=port.find(h=>h.t===t);
+  if(ex){const ns=ex.s+s;ex.c=(ex.c*ex.s+c*s)/ns;ex.s=ns;if(p>0)ex.p=p}else port.push({id:Date.now()+''+Math.random(),t,s,c,p:p||c});
+  ['p-t','p-s','p-c','p-p'].forEach(i=>$(i).value='');$('p-p').disabled=false;drawPort();if(ex)$('p-flag').textContent=`Added to your existing ${t} position; cost per share is now the blended average. `+$('p-flag').textContent;setTimeout(live,50)});
+$('p-rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){port=port.filter(h=>h.id!==b.dataset.del);drawPort()}});
+$('p-ex').addEventListener('click',()=>{port=[{id:'e1',t:'WMT',s:20,c:110},{id:'e2',t:'LULU',s:8,c:160},{id:'e3',t:'NVDA',s:15,c:120},{id:'e4',t:'TJX',s:10,c:125},{id:'e5',t:'DHI',s:6,c:150}];drawPort();setTimeout(live,50)});
+$('p-clr').addEventListener('click',()=>{if(port.length){port=[];drawPort()}});
+
+/* ---------- position sizer ---------- */
+const sIds=['s-a','s-r','s-e','s-st','s-tp','s-mx'];
+const size=()=>{const[a,r,e,st,tp,mx]=sIds.map(i=>+$(i).value);store.set('wb-size2',[a,r,e,st,tp,mx]);
+  const per=Math.abs(e-st),long=e>st;
+  if(!(a>0)||!(per>0)||!(e>0)){$('s-sh').textContent='0';$('s-ver').textContent='Entry and stop must be different, positive prices.';$('s-lad').innerHTML='';return}
+  const byRisk=Math.floor(a*r/100/per),byCap=Math.floor(a*Math.min(100,Math.max(1,mx||100))/100/e);
+  const sh=Math.max(0,Math.min(byRisk,byCap)),capped=byCap<byRisk;
+  const pos=sh*e,risk=sh*per,rr=tp?Math.abs(tp-e)/per:0;
+  $('s-dir').textContent=long?'Shares to buy (long)':'Shares to sell short';
+  $('s-sh').textContent=sh.toLocaleString();$('s-pos').textContent=money(pos,0);$('s-pct').textContent=(pos/a*100).toFixed(0)+'%';$('s-risk').textContent=money(risk,0)+(capped?'':'');$('s-rr').textContent=rr.toFixed(1)+' : 1';
+  const wrongTp=tp&&(long?tp<=e:tp>=e);
+  $('s-ver').textContent=sh===0?'Your account is too small for even one share at this risk level. Widen the risk %, or pick a cheaper stock.':wrongTp?'Your target is on the wrong side of your entry for this trade direction.':(capped?`Capped by your ${mx}% max position: risking only ${money(risk,0)} instead of the full ${money(a*r/100,0)} budget. `:'')+(rr>=2?`Good setup: you stand to make ${rr.toFixed(1)}× what you risk, so it only needs to work about ${Math.ceil(100/(1+rr))}% of the time to break even.`:`Thin setup: reward is only ${rr.toFixed(1)}× the risk. Many traders look for at least 2 : 1.`);
+  const sg=long?1:-1,lv=[['Stop',st,-risk],['Entry',e,0],['1R',e+sg*per,sh*per],['2R',e+sg*2*per,sh*2*per],['3R',e+sg*3*per,sh*3*per]];
+  if(tp&&!wrongTp)lv.push(['Target',tp,sh*Math.abs(tp-e)]);
+  lv.sort((x,y)=>long?y[1]-x[1]:x[1]-y[1]);
+  $('s-lad').innerHTML=`<thead><tr><th>Level</th><th>Price</th><th>Profit / loss</th><th>Move</th></tr></thead><tbody>${lv.map(l=>`<tr style="${l[0]==='Entry'?'font-weight:700':''}"><td>${l[0]}</td><td class="num">${money(l[1],2)}</td><td class="num ${l[2]>0?'up':l[2]<0?'dn':''}">${l[2]?money(l[2],0):'—'}</td><td class="num">${pct((l[1]/e-1)*100)}</td></tr>`).join('')}</tbody>`;
+};
+const sSaved=store.get('wb-size2',null)||store.get('wb-size',null);if(sSaved)sIds.forEach((i,k)=>{if(sSaved[k]!=null)$(i).value=sSaved[k]});
+sIds.forEach(i=>$(i).addEventListener('input',size));
+
+/* ---------- growth planner ---------- */
+const gIds=['g-i','g-m','g-up','g-r','g-y','g-f','g-inf','g-goal'];
+const sim=(i,m,up,r,y)=>{let v=i,c=i,mm=m;const pts=[[0,v,c]];const mr=Math.pow(1+r/100,1/12)-1;for(let k=1;k<=y*12;k++){v=v*(1+mr)+mm;c+=mm;if(k%12===0){pts.push([k/12,v,c]);mm*=1+up/100}}return pts};
+const grow=()=>{const[i,m,up,r,yy,f,inf,goal]=gIds.map(x=>+$(x).value);const y=Math.max(1,Math.min(60,Math.round(yy)||1));store.set('wb-grow2',[i,m,up,r,y,f,inf,goal]);
+  const net=sim(i,m,up,r-f,y),gross=sim(i,m,up,r,y),end=net[net.length-1],real=end[1]/Math.pow(1+inf/100,y);
+  $('g-cap').textContent=`Value after ${y} years`;$('g-end').textContent=money(end[1]);$('g-real').textContent=money(real);$('g-c').textContent=money(end[2]);$('g-gr').textContent=money(end[1]-end[2]);$('g-fee').textContent=money(gross[gross.length-1][1]-end[1]);
+  let msg='';
+  if(goal>0){const hit=net.find(p=>p[1]>=goal);
+    let lo=0,hi=Math.max(goal,1);for(let k=0;k<50;k++){const mid=(lo+hi)/2;const e=sim(i,mid,up,r-f,y);if(e[e.length-1][1]>=goal)hi=mid;else lo=mid}
+    msg=hit?`You'd reach your ${money(goal)} goal in year ${hit[0]}. `:`To reach ${money(goal)} in ${y} years, start at about ${money(Math.ceil(hi))} a month (rising ${up}% a year). `;}
+  msg+=`Growth makes up ${end[1]?((end[1]-end[2])/end[1]*100).toFixed(0):0}% of the final balance, and fees cost ${money(gross[gross.length-1][1]-end[1])}.`;
+  $('g-ver').textContent=msg;
+  const s=$('g-svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const m_={l:58,r:12,t:12,b:26},mx=Math.max(...net.map(p=>p[1]),goal>0&&goal<net[net.length-1][1]*1.6?goal:0,1),x=k=>m_.l+k/y*(W-m_.l-m_.r),yv=v=>H-m_.b-v/mx*(H-m_.t-m_.b);
+  const area=(idx)=>`M${x(0)},${H-m_.b} `+net.map(p=>`L${x(p[0])},${yv(p[idx])}`).join(' ')+` L${x(y)},${H-m_.b} Z`;
+  const fm=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+Math.round(v/1e3)+'k';
+  const gl=goal>0&&goal<=mx?`<line x1="${m_.l}" x2="${W-m_.r}" y1="${yv(goal)}" y2="${yv(goal)}" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="${W-m_.r}" y="${yv(goal)-6}" text-anchor="end" style="fill:var(--ink);font-weight:600">Goal ${fm(goal)}</text>`:'';
+  s.innerHTML=[0,.5,1].map(t=>mx*t).map(t=>`<line x1="${m_.l}" x2="${W-m_.r}" y1="${yv(t)}" y2="${yv(t)}" stroke="currentColor" stroke-opacity=".12"/><text x="${m_.l-6}" y="${yv(t)+4}" text-anchor="end">${fm(t)}</text>`).join('')+
+    `<path d="${area(1)}" fill="var(--green)" fill-opacity=".85"/><path d="${area(2)}" fill="var(--ink)" fill-opacity=".25"/>`+gl+
+    [0,Math.round(y/2),y].map(k=>`<text x="${x(k)}" y="${H-6}" text-anchor="${k===0?'start':k===y?'end':'middle'}">Year ${k}</text>`).join('')+
+    `<text x="${m_.l+8}" y="${m_.t+14}" style="fill:var(--green);font-weight:600">■ growth</text><text x="${m_.l+80}" y="${m_.t+14}" style="fill:var(--mute);font-weight:600">■ your money</text>`;
+};
+const gSaved=store.get('wb-grow2',null);if(gSaved)gIds.forEach((i,k)=>{if(gSaved[k]!=null)$(i).value=gSaved[k]});
+gIds.forEach(i=>$(i).addEventListener('input',grow));
+const gro=new ResizeObserver(()=>grow());gro.observe($('g-svg'));
+
+/* ---------- scorecard ---------- */
+const F=['Valuation','Growth','Balance sheet','Rate resilience','Demand trend','Governance'];
+const SC={WMT:[2,4,5,4,5,5],TJX:[3,4,4,4,5,5],NVDA:[3,5,5,3,4,1],DHI:[4,2,5,1,3,5],LEN:[4,1,4,1,2,4],NKE:[4,1,3,3,2,3],LULU:[4,1,4,3,1,2]};
+const PRE=[['Balanced',[3,3,3,3,3,3]],['Value investor',[5,1,4,2,2,3]],['Growth investor',[1,5,2,2,4,2]],['Defensive',[2,2,5,5,4,4]]];
+let W_=store.get('wb-w',[3,3,3,3,3,3]);
+const scoreUI=()=>{$('sc-pre').innerHTML=PRE.map((p,i)=>`<button type="button" class="btn ghost" data-pre="${i}" aria-pressed="${p[1].join()===W_.join()}" style="min-height:40px;${p[1].join()===W_.join()?'border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)':''}">${p[0]}</button>`).join('');
+  $('sc-w').innerHTML=F.map((f,i)=>`<div><label for="w${i}" style="display:flex;justify-content:space-between">${f}<output id="wo${i}">${W_[i]}</output></label><input type="range" id="w${i}" min="0" max="5" step="1" value="${W_[i]}" style="padding:0;border:0;accent-color:var(--green)"></div>`).join('');
+  F.forEach((f,i)=>$('w'+i).addEventListener('input',e=>{W_[i]=+e.target.value;$('wo'+i).textContent=W_[i];score();$('sc-pre').querySelectorAll('button').forEach(b=>{const on=PRE[b.dataset.pre][1].join()===W_.join();b.setAttribute('aria-pressed',on);b.style.borderColor=on?'var(--ink)':'';b.style.boxShadow=on?'inset 0 0 0 1px var(--ink)':''})}));score()};
+$('sc-pre').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(b){W_=[...PRE[b.dataset.pre][1]];scoreUI()}});
+const score=()=>{store.set('wb-w',W_);const tw=W_.reduce((a,b)=>a+b,0)||1;
+  const r=Object.entries(SC).map(([t,s])=>[t,s.reduce((a,v,i)=>a+v*W_[i],0)/tw]).sort((a,b)=>b[1]-a[1]);
+  $('sc-top').textContent=W_.some(Boolean)?`${r[0][0]} · ${r[0][1].toFixed(1)}`:'—';
+  $('sc-rows').innerHTML=r.map(([t,v])=>`<tr><td><b>${t}</b><br><span class="cap">${RATED[t][0]}</span></td><td><div class="bar"><i style="width:${v/5*100}%"></i></div></td><td class="num">${v.toFixed(1)}</td><td><span class="rt ${RATED[t][1]}">${RATED[t][1]}</span></td></tr>`).join('');
+  const cell=v=>`<td style="text-align:center;font-weight:600;background:${['','rgba(200,30,51,.45)','rgba(200,30,51,.2)','rgba(150,150,150,.18)','rgba(0,168,98,.25)','rgba(0,168,98,.5)'][v]}">${v}</td>`;
+  $('sc-grid').innerHTML=`<thead><tr><th>Stock</th>${F.map((f,i)=>`<th style="text-align:center;${W_[i]?'':'opacity:.4'}">${f.replace('Rate resilience','Rates').replace('Balance sheet','Balance').replace('Demand trend','Demand')}</th>`).join('')}</tr></thead><tbody>${r.map(([t])=>`<tr><td><b>${t}</b></td>${SC[t].map(cell).join('')}</tr>`).join('')}</tbody>`;
+};
+
+/* ---------- calendar ---------- */
+const EV=[['2026-12-08','Q3 earnings, after close','LULU'],['2026-12-09','Fed rate decision, 2:00 p.m. ET','Market'],['2026-12-10','November CPI report','Market'],['2026-12-15','Q4 earnings','LEN'],['2026-12-17','Q2 earnings','NKE'],['2027-01-25','Q1 earnings','DHI','Late Jan (est.)'],['2027-02-20','Q4 earnings','WMT','Late Feb (est.)'],['2027-02-24','Q4 earnings','TJX','Late Feb (est.)'],['2027-02-26','Q4 earnings','NVDA','Late Feb (est.)']];
+let calF=store.get('wb-calf','all');
+const gcal=(d,e)=>{const s=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`,n=new Date(d);n.setDate(n.getDate()+1);const en=`${n.getFullYear()}${String(n.getMonth()+1).padStart(2,'0')}${String(n.getDate()).padStart(2,'0')}`;
+  const title=e[2]==='Market'?e[1]:`${e[2]} ${e[1]}`;return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${s}/${en}&details=${encodeURIComponent('From The Weekly Brief Pro calendar.'+(RATED[e[2]]?' My rating: '+RATED[e[2]][1]+'.':''))}`};
+const cal=()=>{const t=new Date();t.setHours(0,0,0,0);const held=new Set(port.map(h=>h.t));
+  $('cal-f').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===calF));
+  let list=EV.map(e=>{const[y,m,d]=e[0].split('-').map(Number);return[new Date(y,m-1,d),e]}).sort((a,b)=>a[0]-b[0]);
+  if(calF==='mine')list=list.filter(([,e])=>held.has(e[2])||e[2]==='Market');
+  if(calF==='up')list=list.filter(([d])=>d>=t);
+  $('cal-rows').innerHTML=list.length?list.map(([d,e])=>{const n=Math.round((d-t)/864e5);
+    return `<tr style="${n<0?'opacity:.5':''}"><td class="num">${e[3]||d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</td><td>${e[1]}</td><td><b>${e[2]}</b>${held.has(e[2])?' <span class="cap">· you own</span>':''}</td><td>${RATED[e[2]]?`<span class="rt ${RATED[e[2]][1]}">${RATED[e[2]][1]}</span>`:'<span class="cap">—</span>'}</td><td class="num"><b>${n<0?'Done':n===0?'Today':n===1?'Tomorrow':(e[3]?'About ':'')+n+' days'}</b></td><td>${n>=0&&!e[3]?`<a href="${gcal(d,e)}" target="_blank" rel="noopener" style="font-size:14px;white-space:nowrap">+ Calendar</a>`:''}</td></tr>`}).join(''):`<tr><td colspan="6" class="cap" style="text-align:center;padding:18px">${calF==='mine'?'None of your holdings have upcoming events listed. Add holdings in the Portfolio tracker.':'No events.'}</td></tr>`;
+  $('cal-note').textContent='"+ Calendar" adds the event to Google Calendar. Estimated dates get a link once the company confirms them.';
+};
+$('cal-f').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){calF=b.dataset.f;store.set('wb-calf',calF);cal()}});
+
+/* ---------- research notes (bull / base / bear) ---------- */
+const NOTES={
+ WMT:{name:'Walmart',sector:'Consumer staples',r:'Buy',base:140,bull:155,bear:105,
+  bullc:'Advertising and membership keep lifting margins, and e-commerce turns solidly profitable.',
+  basec:'Steady 4–5% sales growth with modest margin gains; the premium valuation holds.',
+  bearc:'Growth slows to the low single digits and the market stops paying about 40 times earnings.',
+  th:'Walmart wins in both directions: higher-income shoppers trade down to it when budgets tighten, and e-commerce plus advertising are lifting margins. Raising guidance into a choppy holiday season shows management confidence.',
+  val:['Q3 revenue $188.8B, up 5.2%','U.S. e-commerce up 23%','FY27 adjusted EPS guide raised to $2.84–$2.89','Trades at a premium to the market on earnings'],
+  cat:['Holiday sales results','E-commerce profitability','Ad and membership growth'],
+  rk:['Diesel and freight costs added about $2B this year','Little room for a miss at this valuation','Tariffs on imported goods'],
+  chg:'A second straight quarter of slowing U.S. comparable sales would move me to Hold.'},
+ TJX:{name:'TJX Companies',sector:'Off-price retail',r:'Buy',base:155,bull:170,bear:120,
+  bullc:'Apparel brands sit on excess inventory into 2027, handing TJX cheap goods and wider margins.',
+  basec:'Mid-single-digit comps continue as value-seeking shoppers keep trading down.',
+  bearc:'Job losses finally hit even value shoppers and traffic falls.',
+  th:'When full-price retailers are stuck with excess inventory, TJX buys it cheaply and sells it at a discount. A cautious consumer and messy retail inventories are a tailwind, not a headwind.',
+  val:['Owns T.J. Maxx, Marshalls, HomeGoods','Benefits when other retailers over-order','Consistent comparable-sales growth'],
+  cat:['Holiday traffic','Excess apparel inventory across the industry','Q4 results in late February'],
+  rk:['A sharp slowdown in hiring','Tariffs on imported goods','Valuation already reflects steady execution'],
+  chg:'Negative comparable sales for a quarter would move me to Hold.'},
+ NVDA:{name:'Nvidia',sector:'Semiconductors / AI',r:'Hold',base:150,bull:200,bear:95,
+  bullc:'The 10-Q is filed cleanly, investigations resolve without major penalties and AI spending holds.',
+  basec:'Demand stays strong but legal overhang caps the multiple for several quarters.',
+  bearc:'Export-control penalties, a leadership change, or customers cutting AI spending.',
+  th:"Demand for AI chips is still enormous, but the CEO's Senate testimony, the chip-smuggling investigation and a delayed quarterly filing add legal and leadership risk that is hard to price.",
+  val:['Closed at $138.81 on Dec 4, down 7.8%','Revenue grew 103% last quarter','10-Q filing delayed'],
+  cat:['Filing the 10-Q','Outcome of the investigations','Hyperscaler capex guidance'],
+  rk:['Export-control penalties','Leadership changes','Slowing AI spending if big customers miss revenue targets'],
+  chg:'A clean 10-Q plus clarity on the investigations would move me to Buy.'},
+ DHI:{name:'D.R. Horton',sector:'Homebuilders',r:'Hold',base:155,bull:180,bear:120,
+  bullc:'The Fed stops hiking and the 10-year falls below 4.5%, unlocking pent-up buyers.',
+  basec:'Orders hold up with incentives, but margins stay pressured while rates sit near 5%.',
+  bearc:'More hikes push mortgage rates higher and incentives eat into margins.',
+  th:'D.R. Horton has the scale and balance sheet to keep sales moving with mortgage-rate buydowns, but those incentives cost margin, and a Fed that is still hiking keeps mortgage rates high.',
+  val:['Largest U.S. homebuilder by volume','Q1 FY26 orders up 3% to 18,300','Rose 1.7% when yields fell Dec 4'],
+  cat:["The Fed's dot plot on Dec 9","10-year Treasury yield","Spring selling season orders"],
+  rk:['More rate hikes','Rising incentives squeezing margins','Weak entry-level buyers if job losses continue'],
+  chg:'A decisive move in the 10-year below 4.75% would move me to Buy.'},
+ LEN:{name:'Lennar',sector:'Homebuilders',r:'Hold',base:82,bull:100,bear:62,
+  bullc:'Rates fall and the asset-light land model lets margins recover quickly.',
+  basec:'Volume holds through price cuts, with margins flat into 2027.',
+  bearc:'Another round of price cuts and a weak Q4 report.',
+  th:"Lennar's asset-light land approach keeps its balance sheet flexible, but it has leaned harder on price cuts to keep volume up, which has pressured margins more than at D.R. Horton.",
+  val:['523,000+ owned or controlled homesites','More volume-focused than D.R. Horton','Most analysts rate it Sell'],
+  cat:['Q4 earnings Dec 15','10-year Treasury yield'],
+  rk:['Further margin compression','Higher rates'],
+  chg:'Gross margin stabilizing for two quarters would move me to Buy.'},
+ NKE:{name:'Nike',sector:'Athletic apparel',r:'Hold',base:36,bull:48,bear:26,
+  bullc:'Gross margin turns up and Sportswear sell-through improves into 2027.',
+  basec:'Sales stabilize but margins recover slowly; the dividend supports the stock.',
+  bearc:'More discounting, weak China and tariffs push earnings lower again.',
+  th:'Nike has stopped the sales decline by rebuilding wholesale partnerships and cleaning up inventory, but margins have not recovered.',
+  val:['Down about 40% in 2026','Turnaround taking longer than management hoped','Wholesale relationships rebuilt'],
+  cat:['Q2 earnings Dec 17','Gross margin trend','China demand'],
+  rk:['Tariffs','Continued discounting','Weak China demand'],
+  chg:'Gross margin expanding year over year would move me to Buy.'},
+ LULU:{name:'Lululemon',sector:'Athletic apparel',r:'Sell',base:90,bull:135,bear:70,
+  bullc:'The new CEO stabilizes U.S. sales and buybacks lift a cheap stock.',
+  basec:'Margins keep slipping as clearance continues; guidance is cut again.',
+  bearc:'U.S. sales keep shrinking and China expansion stumbles.',
+  th:"Lululemon's edge was full-price selling. Now it is using extra clearance to move product, which gives up the margin that justified its valuation. Brand repair in the U.S. and heavy store openings in China add execution risk.",
+  val:['Down about 50% in 2026','Q3 guide: revenue down 10–11%','Full-year revenue guide cut to about $10.4B'],
+  cat:['Q3 earnings Dec 8 (4:30 p.m. call)','Holiday quarter','New CEO strategy'],
+  rk:['Upside risk: about $713M left in buybacks','A cheap stock can rally on any stabilization'],
+  chg:'Two straight quarters of stable gross margin and U.S. sales returning to growth.'}
+};
+const FEED=[
+ ['Dec 8','Earnings','Lululemon reports Q3 after the close. I rate it Sell with a $90 target.'],
+ ['Dec 7','Initiation','Initiated coverage on seven stocks: Buy WMT and TJX; Hold NVDA, DHI, LEN and NKE; Sell LULU.'],
+ ['Dec 7','Call','New prediction: the Fed hikes 0.25 points on Dec 9.'],
+ ['Dec 4','Alert','Nvidia fell 7.8% after reports its quarterly filing would be delayed.']
+];
+let LQ={};
+const KEY=(window.SITE||{}).finnhubKey||'';
+const quote=sym=>fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(sym)}&token=${encodeURIComponent(KEY)}`).then(r=>r.ok?r.json():null).catch(()=>null);
+const live=async()=>{if(!KEY||document.hidden)return;const syms=[...new Set([...Object.keys(NOTES),...port.map(h=>h.t)])].slice(0,25);
+  const tm=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  const qs=await Promise.all(syms.map(quote));qs.forEach((q,i)=>{if(q&&+q.c)LQ[syms[i]]=[+q.c,'live '+tm,+q.d||0]});drawPort();home();cal();if(curNote)note(curNote)};
+const px=t=>LQ[t]?LQ[t]:PRICES[t]?[+PRICES[t][0],PRICES[t][1]]:null;
+
+const home=()=>{
+  const t=new Date();t.setHours(0,0,0,0);
+  const up=EV.map(e=>{const[y,m,d]=e[0].split('-').map(Number);return[new Date(y,m-1,d),e]}).filter(x=>x[0]>=t).sort((a,b)=>a[0]-b[0])[0];
+  if(up){const n=Math.round((up[0]-t)/864e5);$('h-next').innerHTML=`<div class="cap">Next event</div><div class="when">${n===0?'Today':n===1?'Tomorrow':'In '+n+' days'}</div><div style="font-weight:600;font-size:18px">${esc(up[1][2]==='Market'?up[1][1]:NOTES[up[1][2]].name+': '+up[1][1])}</div><div class="cap" style="margin-top:4px">${up[1][3]||up[0].toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}${NOTES[up[1][2]]?' · I rate it '+NOTES[up[1][2]].r:''}</div>`}
+  $('h-feed').innerHTML=FEED.map(f=>`<li><span class="d">${f[0]}</span><span><span class="k">${f[1]}</span>${esc(f[2])}</span></li>`).join('');
+  const cnt={Buy:0,Hold:0,Sell:0};Object.values(NOTES).forEach(n=>cnt[n.r]++);
+  $('h-rsum').innerHTML=['Buy','Hold','Sell'].map(r=>`<div><b class="${r==='Buy'?'up':r==='Sell'?'dn':''}">${cnt[r]}</b><span class="cap">${r}</span></div>`).join('');
+  $('h-cov').innerHTML=Object.entries(NOTES).map(([k,n])=>{const p=px(k),u=p?(n.base/p[0]-1)*100:null;return `<tr><td><button type="button" data-note="${k}" style="background:none;border:0;padding:0;font:700 15px Inter,sans-serif;color:var(--ink);cursor:pointer;text-decoration:underline">${k}</button></td><td><span class="rt ${n.r}">${n.r}</span></td><td class="num">${p?money(p[0],2):'—'}</td><td class="num">${money(n.base,0)}</td><td class="num ${u>=0?'up':'dn'}">${u==null?'—':pct(u,0)}</td></tr>`}).join('');
+  const rows=port.map(h=>{const p=priceOf(h);return{v:p*h.s,c:h.c*h.s,t:h.t}}),tot=rows.reduce((a,r)=>a+r.v,0),cost=rows.reduce((a,r)=>a+r.c,0),sells=rows.filter(r=>NOTES[r.t]&&NOTES[r.t].r==='Sell').map(r=>r.t);
+  $('h-port').innerHTML=rows.length?`<div class="cap">Your portfolio</div><div style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:500">${money(tot,0)} <span class="${tot>=cost?'up':'dn'}" style="font-size:18px">${cost?pct((tot/cost-1)*100):''}</span></div><div class="cap">${rows.length} holdings${sells.length?` · <b class="dn">${sells.join(', ')} rated Sell</b>`:''}</div>`:`<div class="cap">Your portfolio</div><p style="margin:6px 0 0">Add your holdings in the Portfolio tracker to see them here, checked against my ratings.</p>`;
+};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);const nb=e.target.closest('[data-note]');if(nb){show('notes');note(nb.dataset.note)}});
+
+let curNote='';
+const note=t=>{curNote=t;store.set('wb-note',t);const n=NOTES[t],p=px(t);
+  $('n-chips').innerHTML=Object.entries(NOTES).map(([k,v])=>`<button type="button" aria-pressed="${k===t}" data-n="${k}"><span class="dot" style="background:${v.r==='Buy'?'#00874f':v.r==='Sell'?'#c81e33':'#6b6f76'}"></span>${k}</button>`).join('');
+  const lo=Math.min(n.bear,p?p[0]:n.bear)*0.95,hi=Math.max(n.bull,p?p[0]:n.bull)*1.03,pos=v=>(v-lo)/(hi-lo)*100;
+  const marks=[['Bear',n.bear,'dn'],['Base',n.base,''],['Bull',n.bull,'up']];
+  const u=v=>p?pct((v/p[0]-1)*100,0):'';
+  $('n-body').innerHTML=`<div class="nhead"><div><div class="cap">${esc(n.sector)} · Research note · Dec 7, 2026</div><h2>${esc(n.name)} (${t})</h2></div><div style="display:flex;align-items:center;gap:12px"><span class="rt ${n.r}" style="font-size:16px;padding:6px 14px">${n.r}</span><div><div class="num" style="font-family:'Space Grotesk',sans-serif;font-size:28px">${p?money(p[0],2):'—'}</div><div class="cap">${p?esc(p[1]):''}</div></div></div></div>
+  <div class="scen"><h3 style="font-size:17px">12-month price scenarios</h3>
+    <div class="sbar"><div class="ln"></div>${marks.map(m=>`<div class="mk" style="left:${pos(m[1])}%"></div><div class="tx ${m[2]}" style="left:${pos(m[1])}%;top:46px"><b>${money(m[1],0)}</b>${m[0]} ${u(m[1])}</div>`).join('')}${p?`<div class="mk" style="left:${pos(p[0])}%;background:var(--green);height:30px;top:15px"></div><div class="tx" style="left:${pos(p[0])}%;top:-26px;font-weight:600">Now ${money(p[0],0)}</div>`:''}</div>
+    <div class="cases"><div><h3><span class="dn">Bear</span><span class="num">${money(n.bear,0)}</span></h3><p>${esc(n.bearc)}</p></div><div class="base"><h3><span>Base</span><span class="num">${money(n.base,0)}</span></h3><p>${esc(n.basec)}</p></div><div><h3><span class="up">Bull</span><span class="num">${money(n.bull,0)}</span></h3><p>${esc(n.bullc)}</p></div></div></div>
+  <div class="ncols"><div><h3>Thesis</h3><p>${esc(n.th)}</p></div><div><h3>Key numbers</h3><ul>${n.val.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Catalysts to watch</h3><ul>${n.cat.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Risks</h3><ul>${n.rk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <div class="change"><b>What would change my mind:</b> ${esc(n.chg)}</div>
+  <p class="note">Scenarios are my own estimates, not forecasts by any firm. <a href="../research/index.html#${t}">Live price, news and Wall Street targets for ${t} →</a></p>`;
+};
+$('n-chips').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)note(b.dataset.n)});
+
+/* ---------- compare ---------- */
+const cmp=async()=>{const ts=['c1','c2','c3'].map(i=>$(i).value.trim().toUpperCase().replace(/[^A-Z.]/g,'')).filter(Boolean).slice(0,3);if(!ts.length)return;
+  $('c-note').textContent=KEY?'Loading…':'';
+  const met=t=>KEY?fetch(`https://finnhub.io/api/v1/stock/metric?symbol=${encodeURIComponent(t)}&metric=all&token=${encodeURIComponent(KEY)}`).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
+  const data=await Promise.all(ts.map(async t=>{const[q,m]=await Promise.all([KEY?quote(t):null,met(t)]);const mm=(m&&m.metric)||{},p=q&&+q.c?[+q.c]:px(t);return{t,p:p?p[0]:null,dp:q&&q.dp,pe:mm.peTTM,ytd:mm.yearToDatePriceReturnDaily,y1:mm['52WeekPriceReturnDaily'],hi:mm['52WeekHigh'],lo:mm['52WeekLow'],dy:mm.currentDividendYieldTTM,beta:mm.beta,n:NOTES[t]}}));
+  const R=[['Price',d=>d.p,v=>money(v,2),null],['Today',d=>d.dp,v=>pct(v,2),1],['P/E (TTM)',d=>d.pe,v=>v.toFixed(1)+'x',-1],['Year to date',d=>d.ytd,v=>pct(v),1],['1-year return',d=>d.y1,v=>pct(v),1],['Off 52-week high',d=>d.hi&&d.p?(d.p/d.hi-1)*100:null,v=>pct(v),null],['Dividend yield',d=>d.dy,v=>v.toFixed(2)+'%',1],['Beta (volatility)',d=>d.beta,v=>v.toFixed(2),null],['My rating',d=>d.n?d.n.r:null,v=>`<span class="rt ${v}">${v}</span>`,null],['My base target',d=>d.n?d.n.base:null,v=>money(v,0),null],['Upside to my target',d=>d.n&&d.p?(d.n.base/d.p-1)*100:null,v=>pct(v,0),1]];
+  $('c-tab').innerHTML=`<thead><tr><th></th>${data.map(d=>`<th>${esc(d.t)}</th>`).join('')}</tr></thead><tbody>${R.map(([lab,f,fmt,dir])=>{const vs=data.map(f),nums=vs.filter(v=>typeof v==='number'&&!isNaN(v));const best=dir&&nums.length>1?(dir>0?Math.max(...nums):Math.min(...nums.filter(v=>v>0))):null;return `<tr><th>${lab}</th>${vs.map(v=>`<td class="${v===best?'best':''}">${v==null||(typeof v==='number'&&isNaN(v))?'—':fmt(v)}</td>`).join('')}</tr>`}).join('')}</tbody>`;
+  $('c-note').textContent=KEY?'Live data from Finnhub. Green marks the strongest value in each row where higher or lower is clearly better.':'Live data is off, so only prices and my ratings show. Add a Finnhub key in config.js and publish the site for full comparisons of any stock.';
+};
+$('c-form').addEventListener('submit',e=>{e.preventDefault();cmp()});
+
+/* ---------- portfolio import / export ---------- */
+$('p-imp').addEventListener('click',()=>{const lines=$('p-csv').value.split(/\n+/).map(l=>l.split(/[,\t;]+/).map(x=>x.trim())).filter(a=>a[0]);const out=[];let bad=0;
+  lines.forEach((a,i)=>{const t=(a[0]||'').toUpperCase().replace(/[^A-Z.]/g,''),s=+a[1],c=+String(a[2]||'').replace(/[$,]/g,'');if(t&&s>0&&c>0)out.push({id:'i'+Date.now()+i,t,s,c,p:c});else bad++});
+  if(!out.length){$('p-io').textContent='Nothing imported. Use one line per holding: ticker, shares, cost.';return}
+  port=out;drawPort();live();$('p-io').textContent=`Imported ${out.length} holding${out.length>1?'s':''}${bad?`, skipped ${bad} line${bad>1?'s':''} that didn't match the format`:''}.`});
+$('p-copy').addEventListener('click',async()=>{const txt=port.map(h=>`${h.t}, ${h.s}, ${h.c}`).join('\n');$('p-csv').value=txt;try{await navigator.clipboard.writeText(txt);$('p-io').textContent='Copied to your clipboard.'}catch(e){$('p-io').textContent='Your holdings are in the box above; select and copy them.'}});
+
+show(store.get('wb-tab','home'));
+if(store.get('wb-pro','')===(window.SITE||{}).proCodeHash&&(window.SITE||{}).proCodeHash)open_();
+}
+</script>
+</body>
+</html>
